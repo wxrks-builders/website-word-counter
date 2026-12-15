@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Word Counter for Claude and ChatGPT (MCP server)') }} — {{ _(surface.name) }}{% endblock %}
-{% block description %}{{ _('Connect Word Counter to Claude, ChatGPT, Cursor or any MCP client and ask how many words a website has. It crawls every page and answers with the real total, the repetition and the split by language.') }}{% endblock %}
+{# The counter's own name already opens this title; the Markdown site adds its name. #}
+{% block title %}{{ _('Website Word Counter for Claude and ChatGPT (MCP server)') }}{% if surface.key != 'counter' %} — {{ _(surface.name) }}{% endif %}{% endblock %}
+{% block description %}{{ _('Connect Website Word Counter to Claude, ChatGPT, Cursor or any MCP client and ask how many words a website has. It crawls every page and answers with the real total, the repetition and the split by language.') }}{% endblock %}
 {% block og_title %}{{ _('Ask Claude or ChatGPT how many words a website has') }}{% endblock %}
-{% block og_description %}{{ _('Word Counter’s MCP server crawls every page and gives your assistant the real total — not a guess from the homepage.') }}{% endblock %}
+{% block og_description %}{{ _('Website Word Counter’s MCP server crawls every page and gives your assistant the real total — not a guess from the homepage.') }}{% endblock %}
 {% set connect_href = url('/mcp/connect') %}
 {% set example_url = endpoint ~ '/wck_your_key' %}
 {% block body %}
@@ -13,12 +14,12 @@
       <div class="doc-hero-copy">
         <span class="section-label">{{ _('MCP server') }}</span>
         <h1>{{ _('Ask Claude or ChatGPT how many words a website has') }}</h1>
-        <p class="doc-lede">{{ _('Connect Word Counter to your AI assistant. When you ask about a website, it crawls every page and comes back with the real total — the same count as our reports, not a guess from the homepage.') }}</p>
+        <p class="doc-lede">{{ _('Connect Website Word Counter to your AI assistant. When you ask about a website, it crawls every page and comes back with the real total — the same count as our reports, not a guess from the homepage.') }}</p>
         <div class="doc-actions">
           <a class="button" href="{{ connect_href }}">{{ _('Get your connection URL') }} {{ icon('arrow-right', 16) }}</a>
-          <a class="button secondary" href="{{ url('/articles/how-many-words-claude-vs-word-counter') }}">{{ _('Claude alone vs. with Word Counter') }}</a>
+          <a class="button secondary" href="{{ url('/articles/how-many-words-claude-vs-word-counter') }}">{{ _('Claude alone vs. with Website Word Counter') }}</a>
         </div>
-        <p class="doc-fine">{{ _('Free with a Word Counter account. Works with Claude Code, Claude, ChatGPT, Cursor, VS Code and any app that speaks MCP.') }}</p>
+        <p class="doc-fine">{{ _('Free with a Website Word Counter account. Works with Claude Code, Claude, ChatGPT, Cursor, VS Code and any app that speaks MCP.') }}</p>
       </div>
       {% include "_chat_mock.html" %}
     </section>
@@ -28,7 +29,7 @@
       <div class="doc-cards">
         <article class="home-card">
           <h3>{{ _('It reads every page') }}</h3>
-          <p>{{ _('On its own, an assistant estimates from the pages it opens — or, in Claude Code, writes a one-off crawler that counts the menu on every page. Word Counter follows every link and the sitemap until there is nothing left to read.') }}</p>
+          <p>{{ _('On its own, an assistant estimates from the pages it opens — or, in Claude Code, writes a one-off crawler that counts the menu on every page. Website Word Counter follows every link and the sitemap until there is nothing left to read.') }}</p>
         </article>
         <article class="home-card">
           <h3>{{ _('It counts what you would translate') }}</h3>
@@ -79,22 +80,22 @@
         <ol class="doc-list">
           <li>{{ _('Open Settings → Connectors (on some versions, Customize → Connectors).') }}</li>
           <li>{{ _('Choose Add custom connector.') }}</li>
-          <li>{{ _('Name it Word Counter and paste your personal URL:') }}</li>
+          <li>{{ _('Name it Website Word Counter and paste your personal URL:') }}</li>
         </ol>
         <div class="doc-code" translate="no"><pre><code>{{ example_url }}</code></pre></div>
-        <p>{{ _('Leave the advanced settings empty and add it. In a chat, make sure Word Counter is switched on in the tools menu. On the Free plan Claude allows one custom connector.') }}</p>
+        <p>{{ _('Leave the advanced settings empty and add it. In a chat, make sure Website Word Counter is switched on in the tools menu. On the Free plan Claude allows one custom connector.') }}</p>
       </div>
 
       <div class="doc-panel" id="app-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt">
         <h3 translate="no">ChatGPT</h3>
         <ol class="doc-list">
           <li>{{ _('Open Plugins and choose + → Add custom MCP server. (Some accounts have it under Settings → Apps & Connectors → Advanced → Developer mode → Create.)') }}</li>
-          <li>{{ _('Name it Word Counter and paste your personal URL:') }}</li>
+          <li>{{ _('Name it Website Word Counter and paste your personal URL:') }}</li>
         </ol>
         <div class="doc-code" translate="no"><pre><code>{{ example_url }}</code></pre></div>
         <ol class="doc-list" start="3">
           <li>{{ _('Set Authentication to None — the key is already in the URL — and create it.') }}</li>
-          <li>{{ _('In a chat, add Word Counter from the + menu and ask your question.') }}</li>
+          <li>{{ _('In a chat, add Website Word Counter from the + menu and ask your question.') }}</li>
         </ol>
         <p class="muted">{{ _('Custom MCP servers depend on your ChatGPT plan and, in a workspace, on what your admin allows.') }}</p>
       </div>

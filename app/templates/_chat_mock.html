@@ -1,14 +1,14 @@
-{# An assistant answering with Word Counter: what the MCP server looks like in
-   use. The figures are the ones Word Counter found for wxrks.com when the
+{# An assistant answering with Website Word Counter: what the MCP server looks like in
+   use. The figures are the ones Website Word Counter found for wxrks.com when the
    article (articles/claude_vs_word_counter.html) was written, and the follow-up
    is what Claude advised from them in that run: what to quote on.
    On the front page (chat_follow_up) the messages appear one by one, once,
    when it scrolls into view (app.js, initHomeMotion). #}
-<div class="chat-mock{% if chat_follow_up %} vis vis-chat{% endif %}" role="img" aria-label="{{ _('An assistant answering with Word Counter') }}">
+<div class="chat-mock{% if chat_follow_up %} vis vis-chat{% endif %}" role="img" aria-label="{{ _('An assistant answering with Website Word Counter') }}">
   <div class="chat-bubble chat-user" style="--i: 0;">{{ _('How many words does wxrks.com have?') }}</div>
   <div class="chat-tool" style="--i: 1;"><span class="chat-tool-dot"></span><span translate="no">word-counter · count_words</span></div>
   <div class="chat-bubble chat-assistant" style="--i: 2;">
-    <p>{{ _('I counted every page with Word Counter:') }}</p>
+    <p>{{ _('I counted every page with Website Word Counter:') }}</p>
     {# Translators: an assistant's answer: "2,696,246 words on 2,494 pages".
        %(words)s is "N words" and %(pages)s is "N pages", each translated on its own. #}
     <p class="chat-number">{{ _('%(words)s on %(pages)s',

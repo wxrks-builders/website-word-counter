@@ -1,6 +1,6 @@
 # Security
 
-Word Counter crawls other people's websites, sometimes with credentials, and
+Website Word Counter crawls other people's websites, sometimes with credentials, and
 keeps reports people share. If you find a way to read data you shouldn't, run
 code on the server, misuse a crawl against a third party, or get credentials
 out of it, please tell us privately first.

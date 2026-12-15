@@ -1,4 +1,4 @@
-# Word Counter
+# Website Word Counter
 
 Count every word on a website, page by page and folder by folder, before you
 quote, translate or rewrite it. The same app also exports a whole site as clean
@@ -97,7 +97,7 @@ with a count) and live in `locales/`. [LOCALIZATION.md](LOCALIZATION.md) has the
 rules and the decisions. After changing one:
 
 ```sh
-pybabel extract -F babel.cfg -o locales/messages.pot --no-location --sort-output --add-comments=Translators: .
+pybabel extract -F babel.cfg -o locales/messages.pot --no-location --sort-output --add-comments=Translators: --keyword=NP_:1c,2 .
 pybabel update --no-fuzzy-matching -i locales/messages.pot -d locales
 ```
 
@@ -114,7 +114,7 @@ safe to ship.
 | `app/url_policy.py` | Which links are followed, and which addresses are the same page |
 | `app/projects.py`, `app/consolidation.py` | Counting several crawls together |
 | `app/mcp_server.py` | The tools assistants call |
-| `app/surfaces.py` | The two products (Word Counter, Site to Markdown) and their hostnames |
+| `app/surfaces.py` | The two products (Website Word Counter, Site to Markdown) and their hostnames |
 | `app/templates/`, `app/static/` | Pages, styles and scripts |
 | `webgl/` | Source of the front page's WebGL hero (built into `app/static/hero-webgl.js`) |
 | `tests/` | The test suite |
@@ -126,7 +126,7 @@ To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Word Counter is free software under the
+Website Word Counter is free software under the
 [GNU Affero General Public License v3.0](LICENSE). If you run a modified copy
 as a service, the AGPL asks you to offer your users its source: set
 `SOURCE_CODE_URL` to your repository and the footer links to it.

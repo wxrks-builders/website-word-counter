@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:41-0500\n"
+"POT-Creation-Date: 2026-12-15 10:53-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -455,26 +455,26 @@ msgid "All your runs are in this project already."
 msgstr "您的所有运行都已在此项目中。"
 
 msgid ""
-"Already working in an AI assistant? Connect it to Word Counter and ask "
-"about any website in plain words. The crawl runs on Word Counter’s "
-"servers, and your assistant answers with the total, the repetition and "
-"the split by language, with a link to the full report."
+"Already working in an AI assistant? Connect it to Website Word Counter "
+"and ask about any website in plain words. The crawl runs on Website Word "
+"Counter’s servers, and your assistant answers with the total, the "
+"repetition and the split by language, with a link to the full report."
 msgstr ""
-"已经在使用 AI 助手了吗？将其连接到 Word Counter，然后用通俗的语言询问任何网站相关的问题。抓取任务在 Word Counter "
-"的服务器上运行，您的助手会提供总字数、重复内容和按语言划分的字数，并附上完整报告的链接。"
+"已经在使用 AI 助手了吗？将其连接到 Website Word Counter，然后用通俗的语言询问任何网站相关的问题。抓取任务在 "
+"Website Word Counter 的服务器上运行，您的助手会提供总字数、重复内容和按语言划分的字数，并附上完整报告的链接。"
 
 msgid "An AI assistant on its own"
 msgstr "独立运行的 AI 助手"
 
-msgid "An assistant answering with Word Counter"
-msgstr "使用 Word Counter 回答的助手"
+msgid "An assistant answering with Website Word Counter"
+msgstr "使用 Website Word Counter 回答的助手"
 
 msgid ""
 "An assistant writes a new crawler every time, and its steps change from "
-"one run to the next. Word Counter counts every site the same way, so next"
-" month’s count compares with this one."
+"one run to the next. Website Word Counter counts every site the same way,"
+" so next month’s count compares with this one."
 msgstr ""
-"助手每次都会编写一个新的爬虫，其步骤也会随着每次运行而变化。Word Counter "
+"助手每次都会编写一个新的爬虫，其步骤也会随着每次运行而变化。Website Word Counter "
 "对所有网站采用相同的计数方式，因此下个月的计数可以与本月进行比较。"
 
 msgid ""
@@ -671,8 +671,8 @@ msgstr "Claude Code — 粘贴到终端中"
 msgid "Claude Code, writing its own crawler"
 msgstr "Claude Code，正在编写自己的爬虫"
 
-msgid "Claude alone vs. with Word Counter"
-msgstr "Claude 单独使用 vs. 搭配 Word Counter 使用"
+msgid "Claude alone vs. with Website Word Counter"
+msgstr "Claude 单独使用 vs. 搭配 Website Word Counter 使用"
 
 msgid "Claude with and without it →"
 msgstr "使用和不使用它的 Claude →"
@@ -717,19 +717,19 @@ msgid "Connect Claude, ChatGPT or another assistant"
 msgstr "连接 Claude、ChatGPT 或其他助手"
 
 msgid ""
-"Connect Word Counter to Claude, ChatGPT, Cursor or any MCP client and ask"
-" how many words a website has. It crawls every page and answers with the "
-"real total, the repetition and the split by language."
+"Connect Website Word Counter to Claude, ChatGPT, Cursor or any MCP client"
+" and ask how many words a website has. It crawls every page and answers "
+"with the real total, the repetition and the split by language."
 msgstr ""
-"将 Word Counter 连接到 Claude、ChatGPT、Cursor 或任何 MCP "
+"将 Website Word Counter 连接到 Claude、ChatGPT、Cursor 或任何 MCP "
 "客户端，然后询问网站有多少个单词。它会抓取每个页面，并提供实际总数、重复内容数量以及按语言划分的统计结果。"
 
 msgid ""
-"Connect Word Counter to your AI assistant. When you ask about a website, "
-"it crawls every page and comes back with the real total — the same count "
-"as our reports, not a guess from the homepage."
+"Connect Website Word Counter to your AI assistant. When you ask about a "
+"website, it crawls every page and comes back with the real total — the "
+"same count as our reports, not a guess from the homepage."
 msgstr ""
-"将 Word Counter 连接到您的 AI "
+"将 Website Word Counter 连接到您的 AI "
 "助手。当您查询网站时，它会抓取每个页面，并返回实际总数——与我们的报告统计结果一致，而不是根据首页估算的数字。"
 
 msgid "Connect an assistant"
@@ -792,7 +792,8 @@ msgid "Count a website"
 msgstr "统计网站词数"
 
 #. Translators: shown after the product name in page titles
-#. ("Word Counter — Count every word on a website") and on the sign-in page.
+#. ("Website Word Counter — Count every word on a website") and on the
+#. sign-in page.
 msgid "Count every word on a website"
 msgstr "统计网站上的所有字词"
 
@@ -1067,12 +1068,12 @@ msgid "Enter the sign-in page as a web address, like https://example.com/login."
 msgstr "请输入登录页面的网址，例如 https://example.com/login。"
 
 msgid ""
-"Enter the site’s address above and start the count. Word Counter opens "
-"every page it can reach, counts the words on each one, and gives you the "
-"website’s word count in total, by folder and by page. Menus and footers "
-"are left out, and each page is counted once."
+"Enter the site’s address above and start the count. Website Word Counter "
+"opens every page it can reach, counts the words on each one, and gives "
+"you the website’s word count in total, by folder and by page. Menus and "
+"footers are left out, and each page is counted once."
 msgstr ""
-"在上方输入网站地址，然后开始统计。Word Counter "
+"在上方输入网站地址，然后开始统计。Website Word Counter "
 "会打开所有可访问的页面，统计每个页面的字数，并为您提供网站的总字数，以及按文件夹和页面划分的字数。不计入菜单和页脚，每个页面仅计数一次。"
 
 msgid "Enter your website URL"
@@ -1257,11 +1258,11 @@ msgid ""
 msgstr "免费网站字数统计工具。统计任意网站的每个页面、每个文件夹及总字数。专为估算翻译项目规模而打造，支持导出 CSV。"
 
 msgid ""
-"Free with a Word Counter account. Works with Claude Code, Claude, "
-"ChatGPT, Cursor, VS Code and any app that speaks MCP."
+"Free with a Website Word Counter account. Works with Claude Code, Claude,"
+" ChatGPT, Cursor, VS Code and any app that speaks MCP."
 msgstr ""
-"拥有 Word Counter 账户即可免费使用。兼容 Claude Code、Claude、ChatGPT、Cursor、VS Code "
-"以及任何支持 MCP 的应用。"
+"拥有 Website Word Counter 账户即可免费使用。兼容 Claude Code、Claude、ChatGPT、Cursor、VS "
+"Code 以及任何支持 MCP 的应用。"
 
 #. %(n)s is a number of words (the size at which a guest crawl pauses).
 #, python-format
@@ -1353,17 +1354,17 @@ msgstr "汇总后的词数如何拆分"
 msgid "How the crawls come down to the new words"
 msgstr "爬取结果如何归结为新增词数"
 
-msgid "I counted every page with Word Counter:"
-msgstr "我使用 Word Counter 统计了每个页面："
+msgid "I counted every page with Website Word Counter:"
+msgstr "我使用 Website Word Counter 统计了每个页面："
 
 msgid ""
-"If it opens in a browser, Word Counter can count it — whatever it was "
-"built with: a CMS, a site builder, a framework, hand-written code or an "
-"AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
+"If it opens in a browser, Website Word Counter can count it — whatever it"
+" was built with: a CMS, a site builder, a framework, hand-written code or"
+" an AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
 "Squarespace, Wix, Ghost and Contentful, and names the platform in the "
 "report."
 msgstr ""
-"只要能在浏览器中打开，Word Counter 就能统计其中的词数——无论网站是用 CMS、建站工具、框架、手写代码还是 AI "
+"只要能在浏览器中打开，Website Word Counter 就能统计其中的词数——无论网站是用 CMS、建站工具、框架、手写代码还是 AI "
 "工具构建的。它还可以识别 WordPress、Webflow、Drupal、Shopify、Squarespace、Wix、Ghost 和 "
 "Contentful，并在报告中注明平台名称。"
 
@@ -1376,8 +1377,8 @@ msgid_plural ""
 "the number that matters."
 msgstr[0] "如果您的供应商按翻译记忆收费，那么这 %(new)s 个新词才是关键。"
 
-msgid "In a chat, add Word Counter from the + menu and ask your question."
-msgstr "在聊天中，从 + 菜单添加 Word Counter，然后提出您的问题。"
+msgid "In a chat, add Website Word Counter from the + menu and ask your question."
+msgstr "在聊天中，从 + 菜单添加 Website Word Counter，然后提出您的问题。"
 
 msgid "In a terminal, add the server with your key in a header:"
 msgstr "在终端中，在标头中添加服务器和您的密钥："
@@ -1493,10 +1494,12 @@ msgid "Languages: All"
 msgstr "语言： 全部"
 
 msgid ""
-"Leave the advanced settings empty and add it. In a chat, make sure Word "
-"Counter is switched on in the tools menu. On the Free plan Claude allows "
-"one custom connector."
-msgstr "高级设置留空，然后添加它。在聊天中，请确保已在工具菜单中启用 Word Counter。在免费套餐中，Claude 允许使用一个自定义连接器。"
+"Leave the advanced settings empty and add it. In a chat, make sure "
+"Website Word Counter is switched on in the tools menu. On the Free plan "
+"Claude allows one custom connector."
+msgstr ""
+"高级设置留空，然后添加它。在聊天中，请确保已在工具菜单中启用 Website Word Counter。在免费套餐中，Claude "
+"允许使用一个自定义连接器。"
 
 msgid "Left out"
 msgstr "已遗漏"
@@ -1652,8 +1655,8 @@ msgstr "一次抓取更多页面，并提前开始处理队列。爬取的其他
 msgid "Most repeated text"
 msgstr "重复次数最多的文本"
 
-msgid "Name it Word Counter and paste your personal URL:"
-msgstr "将其命名为 Word Counter，然后粘贴您的个人网址："
+msgid "Name it Website Word Counter and paste your personal URL:"
+msgstr "将其命名为 Website Word Counter，然后粘贴您的个人网址："
 
 #. Translators: write the numbers the way your language does.
 msgid ""
@@ -1807,11 +1810,11 @@ msgstr "更早 →"
 msgid ""
 "On its own, an assistant estimates from the pages it opens — or, in "
 "Claude Code, writes a one-off crawler that counts the menu on every page."
-" Word Counter follows every link and the sitemap until there is nothing "
-"left to read."
+" Website Word Counter follows every link and the sitemap until there is "
+"nothing left to read."
 msgstr ""
-"单靠助手，它只能根据打开的页面进行估算；而在 Claude Code 中，它会编写一次性爬虫，统计每个页面上的菜单。Word Counter "
-"会沿着每个链接和站点地图抓取网站，直到没有剩余内容可读取。"
+"单靠助手，它只能根据打开的页面进行估算；而在 Claude Code 中，它会编写一次性爬虫，统计每个页面上的菜单。Website Word "
+"Counter 会沿着每个链接和站点地图抓取网站，直到没有剩余内容可读取。"
 
 msgid ""
 "One client, every crawl that belongs to it, and the number that counts "
@@ -2875,21 +2878,58 @@ msgstr "服务器繁忙时等待轮到自己"
 msgid ""
 "We tried it on our own site. Asked how many words wxrks.com has, Claude "
 "Code wrote a crawler, fetched the pages its sitemap lists and counted "
-"every word in their HTML. Word Counter counted the same site, the same "
-"day."
+"every word in their HTML. Website Word Counter counted the same site, the"
+" same day."
 msgstr ""
 "我们在自己的网站上试用了它。当被问到 wxrks.com 有多少个单词时，Claude Code "
-"编写了一个爬虫，抓取了网站地图中列出的页面，并统计了这些页面 HTML 中的所有单词。Word Counter 在同一天统计了同一个网站。"
+"编写了一个爬虫，抓取了网站地图中列出的页面，并统计了这些页面 HTML 中的所有单词。Website Word Counter "
+"在同一天统计了同一个网站。"
 
 msgid "Web pages only."
 msgstr "仅限网页。"
 
-#. Translators: what people search for when they want this tool, shown first
-#. in the front page's title ("Website Word Counter — Count every word on a
-#. website") and as a small line over its headline. Use the phrase people in
-#. your language would type.
+#. Translators: the product's name, in titles and running text (the logo
+#. keeps it as written). Keep it as written; translate it only where your
+#. market knows the product by a translated name.
+msgid "Website Word Counter"
+msgstr "Website Word Counter"
+
+#. Translators: not the product's name here, but what people in your
+#. language type into a search box when they want a tool like this. Shown
+#. first in the front page's title and as a small line over its headline.
+msgctxt "search phrase"
 msgid "Website Word Counter"
 msgstr "网站字数统计工具"
+
+msgid ""
+"Website Word Counter checks for identical text, pages that identify "
+"another URL as their original, and URLs that differ only by tracking or "
+"sign-in parameters. Duplicates are listed separately."
+msgstr ""
+"Website Word Counter 会检查重复文本、将其他 URL 标记为原始来源的页面，以及仅跟踪参数或登录参数不同的 "
+"URL。重复项会单独列出。"
+
+msgid ""
+"Website Word Counter detects the starting page’s language and skips "
+"translated versions under folders such as /fr/ and /de/, helping you "
+"scope one language at a time."
+msgstr "Website Word Counter 会检测起始页面的语言，并跳过 /fr/ 和 /de/ 等文件夹下的翻译版本，帮助您一次只统计一种语言。"
+
+msgid "Website Word Counter for Claude and ChatGPT (MCP server)"
+msgstr "Claude 和 ChatGPT 的 Website Word Counter（MCP 服务器）"
+
+msgid ""
+"Website Word Counter opens your site’s linked pages in a real browser and"
+" adds up the main content. You get a total, a breakdown and a clearer "
+"picture of what’s ahead."
+msgstr ""
+"Website Word Counter "
+"会在真实浏览器中打开您网站上的链接页面，并统计主要内容的字数。您将获得总字数、详细分类，以及对后续工作更清晰的了解。"
+
+msgid ""
+"Website Word Counter’s MCP server crawls every page and gives your "
+"assistant the real total — not a guess from the homepage."
+msgstr "Website Word Counter 的 MCP 服务器会抓取每个页面，并向您的助手提供实际总数，而不是根据首页估算的数字。"
 
 msgid "What about very large sites?"
 msgstr "超大型网站呢？"
@@ -2954,38 +2994,6 @@ msgstr "为什么不直接问 ChatGPT 或 Claude？"
 msgid "Why your assistant needs it"
 msgstr "为什么您的助手需要它"
 
-#. Translators: the product's name, in titles and running text (the logo
-#. keeps it as written). Translate it only where your market knows the
-#. product by a translated name.
-msgid "Word Counter"
-msgstr "Word Counter"
-
-msgid ""
-"Word Counter checks for identical text, pages that identify another URL "
-"as their original, and URLs that differ only by tracking or sign-in "
-"parameters. Duplicates are listed separately."
-msgstr "Word Counter 会检查重复文本、将其他 URL 标记为原始来源的页面，以及仅跟踪参数或登录参数不同的 URL。重复项会单独列出。"
-
-msgid ""
-"Word Counter detects the starting page’s language and skips translated "
-"versions under folders such as /fr/ and /de/, helping you scope one "
-"language at a time."
-msgstr "Word Counter 会检测起始页面的语言，并跳过 /fr/ 和 /de/ 等文件夹下的翻译版本，帮助您一次只统计一种语言。"
-
-msgid "Word Counter for Claude and ChatGPT (MCP server)"
-msgstr "Claude 和 ChatGPT 的 Word Counter（MCP 服务器）"
-
-msgid ""
-"Word Counter opens your site’s linked pages in a real browser and adds up"
-" the main content. You get a total, a breakdown and a clearer picture of "
-"what’s ahead."
-msgstr "Word Counter 会在真实浏览器中打开您网站上的链接页面，并统计主要内容的字数。您将获得总字数、详细分类，以及对后续工作更清晰的了解。"
-
-msgid ""
-"Word Counter’s MCP server crawls every page and gives your assistant the "
-"real total — not a guess from the homepage."
-msgstr "Word Counter 的 MCP 服务器会抓取每个页面，并向您的助手提供实际总数，而不是根据首页估算的数字。"
-
 msgid "Word count · project"
 msgstr "字数 · 项目"
 
@@ -3012,10 +3020,10 @@ msgstr "适用于任何网站"
 
 msgid ""
 "Yes. It’s free to use, and you can start without signing up. Larger sites"
-" ask you to sign in with Google to finish. Word Counter is also open "
-"source, so you can run it on your own server."
+" ask you to sign in with Google to finish. Website Word Counter is also "
+"open source, so you can run it on your own server."
 msgstr ""
-"是的。免费使用，无需注册即可开始。对于较大的网站，您需要使用 Google 登录才能完成操作。Word Counter "
+"是的。免费使用，无需注册即可开始。对于较大的网站，您需要使用 Google 登录才能完成操作。Website Word Counter "
 "也是开源软件，因此您可以在自己的服务器上运行它。"
 
 #, python-format
@@ -3037,12 +3045,14 @@ msgid ""
 "automatically, and we'll email you when it's done."
 msgstr "您排在第 #%(n)s 位——服务器当前繁忙。此操作将自动开始，完成后我们会通过电子邮件通知您。"
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because someone shared a %(product)s report with you."
 msgstr "您收到此消息，是因为有人与您分享了 %(product)s 报告。"
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because you started this crawl on %(product)s."
 msgstr "您收到此消息是因为您在 %(product)s 上启动了此次抓取。"

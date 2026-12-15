@@ -60,13 +60,13 @@
     {% include "_intro.html" %}
 
     {% if surface.key != "markdown" %}
-    {# Word Counter against an AI assistant counting on its own: the article's
+    {# Website Word Counter against an AI assistant counting on its own: the article's
        experiment on wxrks.com, reduced to two cards and four reasons. Here and
        not in _intro.html: a signed-in first visit doesn't name wxrks.com. #}
     <section class="home-section home-vs">
       <div class="home-vs-head">
         <h2 class="home-h2">{{ _('Why not just ask ChatGPT or Claude?') }}</h2>
-        <p>{{ _('We tried it on our own site. Asked how many words wxrks.com has, Claude Code wrote a crawler, fetched the pages its sitemap lists and counted every word in their HTML. Word Counter counted the same site, the same day.') }}</p>
+        <p>{{ _('We tried it on our own site. Asked how many words wxrks.com has, Claude Code wrote a crawler, fetched the pages its sitemap lists and counted every word in their HTML. Website Word Counter counted the same site, the same day.') }}</p>
       </div>
       {{ vis.vs_board(vs_ai) }}
       <div class="home-vs-reasons">
@@ -83,7 +83,7 @@
         <div>
           <span class="home-icon">{{ icon('rotate-cw', 20) }}</span>
           <h3 class="home-h3">{{ _('The same rules on every site') }}</h3>
-          <p>{{ _('An assistant writes a new crawler every time, and its steps change from one run to the next. Word Counter counts every site the same way, so next month’s count compares with this one.') }}</p>
+          <p>{{ _('An assistant writes a new crawler every time, and its steps change from one run to the next. Website Word Counter counts every site the same way, so next month’s count compares with this one.') }}</p>
         </div>
         <div>
           <span class="home-icon">{{ icon('share-2', 20) }}</span>
@@ -103,7 +103,7 @@
         <div class="home-copy">
           <span class="home-icon">{{ icon('bot', 20) }}</span>
           <h2 class="home-h2">{{ _('Ask Claude or ChatGPT. Get the real count.') }}</h2>
-          <p>{{ _('Already working in an AI assistant? Connect it to Word Counter and ask about any website in plain words. The crawl runs on Word Counter’s servers, and your assistant answers with the total, the repetition and the split by language, with a link to the full report.') }}</p>
+          <p>{{ _('Already working in an AI assistant? Connect it to Website Word Counter and ask about any website in plain words. The crawl runs on Website Word Counter’s servers, and your assistant answers with the total, the repetition and the split by language, with a link to the full report.') }}</p>
           <p>{{ _('Then keep asking. Your assistant reads the numbers with you: which sections are biggest, what to leave out of a quote, how many words are new.') }}</p>
           <ol class="home-mcp-steps">
             <li>{{ _('Get your connection URL') }}</li>

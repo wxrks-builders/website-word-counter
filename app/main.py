@@ -1984,7 +1984,7 @@ async def _mcp_post(request: Request, token: str | None) -> Response:
         return JSONResponse(
             {"jsonrpc": "2.0", "id": None, "error": {
                 "code": -32001,
-                "message": "This Word Counter key isn't valid (revoked or mistyped). Make a new connection at "
+                "message": "This Website Word Counter key isn't valid (revoked or mistyped). Make a new connection at "
                            + request.state.surface.url("/mcp/connect")}},
             status_code=401, headers={"WWW-Authenticate": 'Bearer error="invalid_token"'})
     try:

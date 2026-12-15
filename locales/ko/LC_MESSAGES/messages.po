@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:41-0500\n"
+"POT-Creation-Date: 2026-12-15 10:53-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -456,27 +456,28 @@ msgid "All your runs are in this project already."
 msgstr "모든 실행이 이미 이 프로젝트에 있습니다."
 
 msgid ""
-"Already working in an AI assistant? Connect it to Word Counter and ask "
-"about any website in plain words. The crawl runs on Word Counter’s "
-"servers, and your assistant answers with the total, the repetition and "
-"the split by language, with a link to the full report."
+"Already working in an AI assistant? Connect it to Website Word Counter "
+"and ask about any website in plain words. The crawl runs on Website Word "
+"Counter’s servers, and your assistant answers with the total, the "
+"repetition and the split by language, with a link to the full report."
 msgstr ""
-"이미 AI 어시스턴트에서 작업 중이신가요? Word Counter에 연결하고 어떤 웹사이트든 일상적인 표현으로 질문하세요. 크롤링은"
-" Word Counter 서버에서 실행되며, 어시스턴트가 총 단어 수, 반복 횟수, 언어별 분류와 전체 보고서 링크를 제공합니다."
+"이미 AI 어시스턴트에서 작업 중이신가요? Website Word Counter에 연결하고 어떤 웹사이트든 일상적인 표현으로 "
+"질문하세요. 크롤링은 Website Word Counter 서버에서 실행되며, 어시스턴트가 총 단어 수, 반복 횟수, 언어별 분류와"
+" 전체 보고서 링크를 제공합니다."
 
 msgid "An AI assistant on its own"
 msgstr "독립형 AI 어시스턴트"
 
-msgid "An assistant answering with Word Counter"
-msgstr "Word Counter로 답변하는 어시스턴트"
+msgid "An assistant answering with Website Word Counter"
+msgstr "Website Word Counter로 답변하는 어시스턴트"
 
 msgid ""
 "An assistant writes a new crawler every time, and its steps change from "
-"one run to the next. Word Counter counts every site the same way, so next"
-" month’s count compares with this one."
+"one run to the next. Website Word Counter counts every site the same way,"
+" so next month’s count compares with this one."
 msgstr ""
-"어시스턴트는 실행할 때마다 새 크롤러를 작성하며, 단계는 실행마다 달라집니다. Word Counter는 모든 사이트를 동일한 "
-"방식으로 집계하므로 다음 달 집계와 이번 달 집계를 비교할 수 있습니다."
+"어시스턴트는 실행할 때마다 새 크롤러를 작성하며, 단계는 실행마다 달라집니다. Website Word Counter는 모든 사이트를"
+" 동일한 방식으로 집계하므로 다음 달 집계와 이번 달 집계를 비교할 수 있습니다."
 
 msgid ""
 "An estimate of the sentences repeated across pages, and the split by "
@@ -678,8 +679,8 @@ msgstr "Claude Code — 터미널에 붙여넣기"
 msgid "Claude Code, writing its own crawler"
 msgstr "자체 크롤러를 작성하는 Claude Code"
 
-msgid "Claude alone vs. with Word Counter"
-msgstr "Claude 단독 사용 vs. Word Counter와 함께 사용"
+msgid "Claude alone vs. with Website Word Counter"
+msgstr "Claude 단독 사용 vs. Website Word Counter와 함께 사용"
 
 msgid "Claude with and without it →"
 msgstr "Claude 사용 여부 →"
@@ -725,20 +726,20 @@ msgid "Connect Claude, ChatGPT or another assistant"
 msgstr "Claude, ChatGPT 또는 다른 어시스턴트 연결하기"
 
 msgid ""
-"Connect Word Counter to Claude, ChatGPT, Cursor or any MCP client and ask"
-" how many words a website has. It crawls every page and answers with the "
-"real total, the repetition and the split by language."
+"Connect Website Word Counter to Claude, ChatGPT, Cursor or any MCP client"
+" and ask how many words a website has. It crawls every page and answers "
+"with the real total, the repetition and the split by language."
 msgstr ""
-"Word Counter를 Claude, ChatGPT, Cursor 또는 MCP 클라이언트에 연결하고 웹사이트의 단어 수를 "
-"물어보세요. 모든 페이지를 크롤링해 실제 총 단어 수와 반복 횟수, 언어별 분류를 알려줍니다."
+"Website Word Counter를 Claude, ChatGPT, Cursor 또는 MCP 클라이언트에 연결하고 웹사이트의 단어"
+" 수를 물어보세요. 모든 페이지를 크롤링해 실제 총 단어 수와 반복 횟수, 언어별 분류를 알려줍니다."
 
 msgid ""
-"Connect Word Counter to your AI assistant. When you ask about a website, "
-"it crawls every page and comes back with the real total — the same count "
-"as our reports, not a guess from the homepage."
+"Connect Website Word Counter to your AI assistant. When you ask about a "
+"website, it crawls every page and comes back with the real total — the "
+"same count as our reports, not a guess from the homepage."
 msgstr ""
-"Word Counter를 AI 어시스턴트에 연결하세요. 웹사이트에 대해 문의하면 사이트의 모든 페이지를 크롤링해 실제 총 단어 수를"
-" 알려드립니다. 홈페이지를 바탕으로 추정한 수치가 아니라 보고서에 표시되는 것과 동일한 단어 수입니다."
+"Website Word Counter를 AI 어시스턴트에 연결하세요. 웹사이트에 대해 문의하면 사이트의 모든 페이지를 크롤링해 실제"
+" 총 단어 수를 알려드립니다. 홈페이지를 바탕으로 추정한 수치가 아니라 보고서에 표시되는 것과 동일한 단어 수입니다."
 
 msgid "Connect an assistant"
 msgstr "어시스턴트 연결하기"
@@ -800,7 +801,8 @@ msgid "Count a website"
 msgstr "웹사이트를 크롤링하세요"
 
 #. Translators: shown after the product name in page titles
-#. ("Word Counter — Count every word on a website") and on the sign-in page.
+#. ("Website Word Counter — Count every word on a website") and on the
+#. sign-in page.
 msgid "Count every word on a website"
 msgstr "웹사이트의 모든 단어를 세어 보세요."
 
@@ -1088,14 +1090,14 @@ msgid "Enter the sign-in page as a web address, like https://example.com/login."
 msgstr "로그인 페이지의 웹 주소를 입력하세요(예: https://example.com/login)."
 
 msgid ""
-"Enter the site’s address above and start the count. Word Counter opens "
-"every page it can reach, counts the words on each one, and gives you the "
-"website’s word count in total, by folder and by page. Menus and footers "
-"are left out, and each page is counted once."
+"Enter the site’s address above and start the count. Website Word Counter "
+"opens every page it can reach, counts the words on each one, and gives "
+"you the website’s word count in total, by folder and by page. Menus and "
+"footers are left out, and each page is counted once."
 msgstr ""
-"위에 사이트 주소를 입력하고 단어 수 계산을 시작하세요. Word Counter는 접근할 수 있는 모든 페이지를 열어 각 페이지의 "
-"단어 수를 세고, 웹사이트의 전체 단어 수와 폴더별 및 페이지별 단어 수를 제공합니다. 메뉴와 푸터는 제외되며, 각 페이지는 한 "
-"번만 계산됩니다."
+"위에 사이트 주소를 입력하고 단어 수 계산을 시작하세요. Website Word Counter는 접근할 수 있는 모든 페이지를 열어"
+" 각 페이지의 단어 수를 세고, 웹사이트의 전체 단어 수와 폴더별 및 페이지별 단어 수를 제공합니다. 메뉴와 푸터는 제외되며, 각 "
+"페이지는 한 번만 계산됩니다."
 
 msgid "Enter your website URL"
 msgstr "웹사이트 URL을 입력하세요."
@@ -1295,11 +1297,11 @@ msgstr ""
 "제작되었으며, CSV 내보내기를 제공합니다."
 
 msgid ""
-"Free with a Word Counter account. Works with Claude Code, Claude, "
-"ChatGPT, Cursor, VS Code and any app that speaks MCP."
+"Free with a Website Word Counter account. Works with Claude Code, Claude,"
+" ChatGPT, Cursor, VS Code and any app that speaks MCP."
 msgstr ""
-"Word Counter 계정이 있으면 무료로 이용할 수 있습니다. Claude Code, Claude, ChatGPT, "
-"Cursor, VS Code 및 MCP를 지원하는 모든 앱과 호환됩니다."
+"Website Word Counter 계정이 있으면 무료로 이용할 수 있습니다. Claude Code, Claude, "
+"ChatGPT, Cursor, VS Code 및 MCP를 지원하는 모든 앱과 호환됩니다."
 
 #. %(n)s is a number of words (the size at which a guest crawl pauses).
 #, python-format
@@ -1393,18 +1395,18 @@ msgstr "합산된 단어 수의 분포"
 msgid "How the crawls come down to the new words"
 msgstr "크롤링 결과에서 새 단어 수를 확인하는 방법"
 
-msgid "I counted every page with Word Counter:"
-msgstr "Word Counter로 모든 페이지를 세었습니다:"
+msgid "I counted every page with Website Word Counter:"
+msgstr "Website Word Counter로 모든 페이지를 세었습니다:"
 
 msgid ""
-"If it opens in a browser, Word Counter can count it — whatever it was "
-"built with: a CMS, a site builder, a framework, hand-written code or an "
-"AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
+"If it opens in a browser, Website Word Counter can count it — whatever it"
+" was built with: a CMS, a site builder, a framework, hand-written code or"
+" an AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
 "Squarespace, Wix, Ghost and Contentful, and names the platform in the "
 "report."
 msgstr ""
-"브라우저에서 열리는 콘텐츠라면 CMS, 사이트 빌더, 프레임워크, 직접 작성한 코드, AI 도구 등 무엇으로 만들었든 Word "
-"Counter로 단어 수를 셀 수 있습니다. WordPress, Webflow, Drupal, Shopify, "
+"브라우저에서 열리는 콘텐츠라면 CMS, 사이트 빌더, 프레임워크, 직접 작성한 코드, AI 도구 등 무엇으로 만들었든 Website"
+" Word Counter로 단어 수를 셀 수 있습니다. WordPress, Webflow, Drupal, Shopify, "
 "Squarespace, Wix, Ghost, Contentful도 인식하며 보고서에 플랫폼 이름을 표시합니다."
 
 #, python-format
@@ -1416,8 +1418,8 @@ msgid_plural ""
 "the number that matters."
 msgstr[0] "공급업체가 번역 메모리 기준으로 가격을 책정한다면, 새 단어 %(new)s개가 중요한 수치입니다."
 
-msgid "In a chat, add Word Counter from the + menu and ask your question."
-msgstr "채팅에서 + 메뉴를 열어 Word Counter를 추가하고 질문을 입력하세요."
+msgid "In a chat, add Website Word Counter from the + menu and ask your question."
+msgstr "채팅에서 + 메뉴를 열어 Website Word Counter를 추가하고 질문을 입력하세요."
 
 msgid "In a terminal, add the server with your key in a header:"
 msgstr "터미널에서 헤더에 키를 포함해 서버를 추가합니다:"
@@ -1538,12 +1540,12 @@ msgid "Languages: All"
 msgstr "언어: 전체"
 
 msgid ""
-"Leave the advanced settings empty and add it. In a chat, make sure Word "
-"Counter is switched on in the tools menu. On the Free plan Claude allows "
-"one custom connector."
+"Leave the advanced settings empty and add it. In a chat, make sure "
+"Website Word Counter is switched on in the tools menu. On the Free plan "
+"Claude allows one custom connector."
 msgstr ""
-"고급 설정을 비워 둔 채 추가합니다. 채팅에서 도구 메뉴의 Word Counter가 켜져 있는지 확인하세요. 무료 요금제에서는 "
-"Claude에서 사용자 지정 커넥터를 하나 사용할 수 있습니다."
+"고급 설정을 비워 둔 채 추가합니다. 채팅에서 도구 메뉴의 Website Word Counter가 켜져 있는지 확인하세요. 무료 "
+"요금제에서는 Claude에서 사용자 지정 커넥터를 하나 사용할 수 있습니다."
 
 msgid "Left out"
 msgstr "제외됨"
@@ -1715,8 +1717,8 @@ msgstr "한 번에 더 많은 페이지를 가져오고 대기열보다 먼저 �
 msgid "Most repeated text"
 msgstr "가장 많이 반복된 텍스트"
 
-msgid "Name it Word Counter and paste your personal URL:"
-msgstr "Word Counter라고 이름을 지정하고 개인 URL을 붙여넣으세요:"
+msgid "Name it Website Word Counter and paste your personal URL:"
+msgstr "Website Word Counter라고 이름을 지정하고 개인 URL을 붙여넣으세요:"
 
 #. Translators: write the numbers the way your language does.
 msgid ""
@@ -1882,11 +1884,11 @@ msgstr "이전 →"
 msgid ""
 "On its own, an assistant estimates from the pages it opens — or, in "
 "Claude Code, writes a one-off crawler that counts the menu on every page."
-" Word Counter follows every link and the sitemap until there is nothing "
-"left to read."
+" Website Word Counter follows every link and the sitemap until there is "
+"nothing left to read."
 msgstr ""
 "단독으로는 어시스턴트가 열어 보는 페이지를 바탕으로 추정하거나, Claude Code에서는 각 페이지의 메뉴를 세는 일회성 크롤러를"
-" 작성합니다. Word Counter는 더 이상 읽을 내용이 없을 때까지 모든 링크와 사이트맵을 따라갑니다."
+" 작성합니다. Website Word Counter는 더 이상 읽을 내용이 없을 때까지 모든 링크와 사이트맵을 따라갑니다."
 
 msgid ""
 "One client, every crawl that belongs to it, and the number that counts "
@@ -2988,21 +2990,62 @@ msgstr "서버가 사용 중일 때 차례를 기다립니다."
 msgid ""
 "We tried it on our own site. Asked how many words wxrks.com has, Claude "
 "Code wrote a crawler, fetched the pages its sitemap lists and counted "
-"every word in their HTML. Word Counter counted the same site, the same "
-"day."
+"every word in their HTML. Website Word Counter counted the same site, the"
+" same day."
 msgstr ""
 "자체 사이트에서 사용해 봤습니다. wxrks.com의 단어 수를 묻자 Claude Code는 크롤러를 작성해 사이트맵에 나열된 "
-"페이지를 가져온 다음 HTML에 있는 모든 단어를 세었습니다. Word Counter가 같은 날 같은 사이트를 집계했습니다."
+"페이지를 가져온 다음 HTML에 있는 모든 단어를 세었습니다. Website Word Counter가 같은 날 같은 사이트를 "
+"집계했습니다."
 
 msgid "Web pages only."
 msgstr "웹 페이지 전용."
 
-#. Translators: what people search for when they want this tool, shown first
-#. in the front page's title ("Website Word Counter — Count every word on a
-#. website") and as a small line over its headline. Use the phrase people in
-#. your language would type.
+#. Translators: the product's name, in titles and running text (the logo
+#. keeps it as written). Keep it as written; translate it only where your
+#. market knows the product by a translated name.
+msgid "Website Word Counter"
+msgstr "Website Word Counter"
+
+#. Translators: not the product's name here, but what people in your
+#. language type into a search box when they want a tool like this. Shown
+#. first in the front page's title and as a small line over its headline.
+msgctxt "search phrase"
 msgid "Website Word Counter"
 msgstr "웹사이트 단어 수 세기"
+
+msgid ""
+"Website Word Counter checks for identical text, pages that identify "
+"another URL as their original, and URLs that differ only by tracking or "
+"sign-in parameters. Duplicates are listed separately."
+msgstr ""
+"Website Word Counter는 동일한 텍스트, 다른 URL을 원본으로 지정하는 페이지, 추적 또는 로그인 매개변수만 다른 "
+"URL을 확인합니다. 중복 항목은 별도로 표시됩니다."
+
+msgid ""
+"Website Word Counter detects the starting page’s language and skips "
+"translated versions under folders such as /fr/ and /de/, helping you "
+"scope one language at a time."
+msgstr ""
+"Website Word Counter는 시작 페이지의 언어를 감지하고 /fr/ 및 /de/와 같은 폴더에 있는 번역된 버전은 "
+"건너뛰므로 한 번에 한 언어만 범위에 포함할 수 있습니다."
+
+msgid "Website Word Counter for Claude and ChatGPT (MCP server)"
+msgstr "Claude 및 ChatGPT용 Website Word Counter(MCP 서버)"
+
+msgid ""
+"Website Word Counter opens your site’s linked pages in a real browser and"
+" adds up the main content. You get a total, a breakdown and a clearer "
+"picture of what’s ahead."
+msgstr ""
+"Website Word Counter는 실제 브라우저에서 사이트의 링크된 페이지를 열고 주요 콘텐츠의 단어 수를 합산합니다. 총계와"
+" 세부 내역을 확인하고 앞으로의 상황을 더 명확하게 파악할 수 있습니다."
+
+msgid ""
+"Website Word Counter’s MCP server crawls every page and gives your "
+"assistant the real total — not a guess from the homepage."
+msgstr ""
+"Website Word Counter의 MCP 서버는 모든 페이지를 크롤링해 홈페이지에서 추측한 값이 아닌 실제 총계를 어시스턴트에"
+" 제공합니다."
 
 msgid "What about very large sites?"
 msgstr "매우 큰 사이트는 어떻습니까?"
@@ -3067,44 +3110,6 @@ msgstr "그냥 ChatGPT나 Claude에 물어보면 안 되나요?"
 msgid "Why your assistant needs it"
 msgstr "어시스턴트에게 필요한 이유"
 
-#. Translators: the product's name, in titles and running text (the logo
-#. keeps it as written). Translate it only where your market knows the
-#. product by a translated name.
-msgid "Word Counter"
-msgstr "Word Counter"
-
-msgid ""
-"Word Counter checks for identical text, pages that identify another URL "
-"as their original, and URLs that differ only by tracking or sign-in "
-"parameters. Duplicates are listed separately."
-msgstr ""
-"Word Counter는 동일한 텍스트, 다른 URL을 원본으로 지정하는 페이지, 추적 또는 로그인 매개변수만 다른 URL을 "
-"확인합니다. 중복 항목은 별도로 표시됩니다."
-
-msgid ""
-"Word Counter detects the starting page’s language and skips translated "
-"versions under folders such as /fr/ and /de/, helping you scope one "
-"language at a time."
-msgstr ""
-"Word Counter는 시작 페이지의 언어를 감지하고 /fr/ 및 /de/와 같은 폴더에 있는 번역된 버전은 건너뛰므로 한 번에 "
-"한 언어만 범위에 포함할 수 있습니다."
-
-msgid "Word Counter for Claude and ChatGPT (MCP server)"
-msgstr "Claude 및 ChatGPT용 Word Counter(MCP 서버)"
-
-msgid ""
-"Word Counter opens your site’s linked pages in a real browser and adds up"
-" the main content. You get a total, a breakdown and a clearer picture of "
-"what’s ahead."
-msgstr ""
-"Word Counter는 실제 브라우저에서 사이트의 링크된 페이지를 열고 주요 콘텐츠의 단어 수를 합산합니다. 총계와 세부 내역을 "
-"확인하고 앞으로의 상황을 더 명확하게 파악할 수 있습니다."
-
-msgid ""
-"Word Counter’s MCP server crawls every page and gives your assistant the "
-"real total — not a guess from the homepage."
-msgstr "Word Counter의 MCP 서버는 모든 페이지를 크롤링해 홈페이지에서 추측한 값이 아닌 실제 총계를 어시스턴트에 제공합니다."
-
 msgid "Word count · project"
 msgstr "단어 수 · 프로젝트"
 
@@ -3131,11 +3136,11 @@ msgstr "모든 웹사이트에서 작동합니다."
 
 msgid ""
 "Yes. It’s free to use, and you can start without signing up. Larger sites"
-" ask you to sign in with Google to finish. Word Counter is also open "
-"source, so you can run it on your own server."
+" ask you to sign in with Google to finish. Website Word Counter is also "
+"open source, so you can run it on your own server."
 msgstr ""
 "예. 무료로 사용할 수 있으며, 가입하지 않고도 시작할 수 있습니다. 규모가 큰 사이트에서는 완료하려면 Google 계정으로 "
-"로그인해야 합니다. Word Counter는 오픈 소스이기도 하므로 자체 서버에서 실행할 수 있습니다."
+"로그인해야 합니다. Website Word Counter는 오픈 소스이기도 하므로 자체 서버에서 실행할 수 있습니다."
 
 #, python-format
 msgid ""
@@ -3156,12 +3161,14 @@ msgid ""
 "automatically, and we'll email you when it's done."
 msgstr "현재 서버가 혼잡합니다. 대기열에서 #%(n)s번째입니다. 자동으로 시작되며, 완료되면 이메일로 알려드립니다."
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because someone shared a %(product)s report with you."
 msgstr "누군가 %(product)s 보고서를 공유했기 때문에 이 메시지를 받으셨습니다."
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because you started this crawl on %(product)s."
 msgstr "이 크롤링은 %(product)s에서 시작하셨기 때문에 이 메시지를 받으셨습니다."

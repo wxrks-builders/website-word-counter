@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 18:41-0500\n"
+"POT-Creation-Date: 2026-12-15 10:53-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -453,26 +453,27 @@ msgid "All your runs are in this project already."
 msgstr "すべての実行履歴は、すでにこのプロジェクトにあります。"
 
 msgid ""
-"Already working in an AI assistant? Connect it to Word Counter and ask "
-"about any website in plain words. The crawl runs on Word Counter’s "
-"servers, and your assistant answers with the total, the repetition and "
-"the split by language, with a link to the full report."
+"Already working in an AI assistant? Connect it to Website Word Counter "
+"and ask about any website in plain words. The crawl runs on Website Word "
+"Counter’s servers, and your assistant answers with the total, the "
+"repetition and the split by language, with a link to the full report."
 msgstr ""
-"すでにAIアシスタントをお使いですか？Word Counterに接続して、どんなウェブサイトについても普段の言葉で質問できます。クロールはWord"
-" Counterのサーバー上で実行され、アシスタントが合計、重複、言語別の内訳を、レポート全文へのリンクとともに回答します。"
+"すでにAIアシスタントをお使いですか？Website Word "
+"Counterに接続して、どんなウェブサイトについても普段の言葉で質問できます。クロールはWebsite Word "
+"Counterのサーバー上で実行され、アシスタントが合計、重複、言語別の内訳を、レポート全文へのリンクとともに回答します。"
 
 msgid "An AI assistant on its own"
 msgstr "単独で動作するAIアシスタント"
 
-msgid "An assistant answering with Word Counter"
-msgstr "Word Counterで回答するアシスタント"
+msgid "An assistant answering with Website Word Counter"
+msgstr "Website Word Counterで回答するアシスタント"
 
 msgid ""
 "An assistant writes a new crawler every time, and its steps change from "
-"one run to the next. Word Counter counts every site the same way, so next"
-" month’s count compares with this one."
+"one run to the next. Website Word Counter counts every site the same way,"
+" so next month’s count compares with this one."
 msgstr ""
-"アシスタントは実行のたびに新しいクローラーを作成し、その手順は実行ごとに変わります。Word "
+"アシスタントは実行のたびに新しいクローラーを作成し、その手順は実行ごとに変わります。Website Word "
 "Counterはすべてのサイトを同じ方法でカウントするため、来月のカウントを今月のカウントと比較できます。"
 
 msgid ""
@@ -667,8 +668,8 @@ msgstr "Claude Code — ターミナルに貼り付ける"
 msgid "Claude Code, writing its own crawler"
 msgstr "Claude Code、自身のクローラーを作成中"
 
-msgid "Claude alone vs. with Word Counter"
-msgstr "Claude単独とWord Counter併用の比較"
+msgid "Claude alone vs. with Website Word Counter"
+msgstr "Claude単独とWebsite Word Counter併用の比較"
 
 msgid "Claude with and without it →"
 msgstr "Claudeあり／なし →"
@@ -714,19 +715,19 @@ msgid "Connect Claude, ChatGPT or another assistant"
 msgstr "Claude、ChatGPT、または別のアシスタントに接続する"
 
 msgid ""
-"Connect Word Counter to Claude, ChatGPT, Cursor or any MCP client and ask"
-" how many words a website has. It crawls every page and answers with the "
-"real total, the repetition and the split by language."
+"Connect Website Word Counter to Claude, ChatGPT, Cursor or any MCP client"
+" and ask how many words a website has. It crawls every page and answers "
+"with the real total, the repetition and the split by language."
 msgstr ""
-"Word "
+"Website Word "
 "CounterをClaude、ChatGPT、Cursor、または任意のMCPクライアントに接続して、ウェブサイトの単語数を尋ねましょう。すべてのページをクロールし、実際の合計語数、重複数、言語別の内訳を表示します。"
 
 msgid ""
-"Connect Word Counter to your AI assistant. When you ask about a website, "
-"it crawls every page and comes back with the real total — the same count "
-"as our reports, not a guess from the homepage."
+"Connect Website Word Counter to your AI assistant. When you ask about a "
+"website, it crawls every page and comes back with the real total — the "
+"same count as our reports, not a guess from the homepage."
 msgstr ""
-"Word "
+"Website Word "
 "CounterをAIアシスタントに接続します。ウェブサイトについて調べると、すべてのページをクロールして実際の合計を算出します。ホームページからの推測ではなく、レポートと同じ件数です。"
 
 msgid "Connect an assistant"
@@ -789,7 +790,8 @@ msgid "Count a website"
 msgstr "ウェブサイトをカウントする"
 
 #. Translators: shown after the product name in page titles
-#. ("Word Counter — Count every word on a website") and on the sign-in page.
+#. ("Website Word Counter — Count every word on a website") and on the
+#. sign-in page.
 msgid "Count every word on a website"
 msgstr "ウェブサイト上のすべての単語をカウントする"
 
@@ -1066,12 +1068,12 @@ msgid "Enter the sign-in page as a web address, like https://example.com/login."
 msgstr "サインインページのURLを入力してください（例：https://example.com/login）。"
 
 msgid ""
-"Enter the site’s address above and start the count. Word Counter opens "
-"every page it can reach, counts the words on each one, and gives you the "
-"website’s word count in total, by folder and by page. Menus and footers "
-"are left out, and each page is counted once."
+"Enter the site’s address above and start the count. Website Word Counter "
+"opens every page it can reach, counts the words on each one, and gives "
+"you the website’s word count in total, by folder and by page. Menus and "
+"footers are left out, and each page is counted once."
 msgstr ""
-"上にサイトのアドレスを入力して、カウントを開始してください。Word "
+"上にサイトのアドレスを入力して、カウントを開始してください。Website Word "
 "Counterはアクセス可能なすべてのページを開いて各ページの単語数を数え、ウェブサイト全体、フォルダー別、ページ別の単語数を表示します。メニューとフッターは除外され、各ページは1回だけカウントされます。"
 
 msgid "Enter your website URL"
@@ -1254,10 +1256,10 @@ msgid ""
 msgstr "無料で使えるウェブサイトの単語数カウンター。あらゆるサイトの単語数を、ページ別、フォルダー別、合計でカウントできます。翻訳プロジェクトの規模を把握でき、CSVにエクスポートできます。"
 
 msgid ""
-"Free with a Word Counter account. Works with Claude Code, Claude, "
-"ChatGPT, Cursor, VS Code and any app that speaks MCP."
+"Free with a Website Word Counter account. Works with Claude Code, Claude,"
+" ChatGPT, Cursor, VS Code and any app that speaks MCP."
 msgstr ""
-"Word Counterアカウントがあれば無料です。Claude Code、Claude、ChatGPT、Cursor、VS "
+"Website Word Counterアカウントがあれば無料です。Claude Code、Claude、ChatGPT、Cursor、VS "
 "Code、およびMCPに対応するあらゆるアプリで利用できます。"
 
 #. %(n)s is a number of words (the size at which a guest crawl pauses).
@@ -1350,17 +1352,18 @@ msgstr "合計語数の内訳"
 msgid "How the crawls come down to the new words"
 msgstr "クロールの結果、新しい単語数はどうなるか\n"
 
-msgid "I counted every page with Word Counter:"
-msgstr "Word Counterですべてのページをカウントしました："
+msgid "I counted every page with Website Word Counter:"
+msgstr "Website Word Counterですべてのページをカウントしました："
 
 msgid ""
-"If it opens in a browser, Word Counter can count it — whatever it was "
-"built with: a CMS, a site builder, a framework, hand-written code or an "
-"AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
+"If it opens in a browser, Website Word Counter can count it — whatever it"
+" was built with: a CMS, a site builder, a framework, hand-written code or"
+" an AI tool. It also recognises WordPress, Webflow, Drupal, Shopify, "
 "Squarespace, Wix, Ghost and Contentful, and names the platform in the "
 "report."
 msgstr ""
-"ブラウザーで開けるものなら、CMS、サイトビルダー、フレームワーク、手書きのコード、AIツールのいずれで構築されていても、Word "
+"ブラウザーで開けるものなら、CMS、サイトビルダー、フレームワーク、手書きのコード、AIツールのいずれで構築されていても、Website Word"
+" "
 "Counterで単語数をカウントできます。WordPress、Webflow、Drupal、Shopify、Squarespace、Wix、Ghost、Contentfulも認識し、レポートにプラットフォーム名を記載します。"
 
 #, python-format
@@ -1372,8 +1375,8 @@ msgid_plural ""
 "the number that matters."
 msgstr[0] "翻訳メモリ単位で料金を設定するベンダーをご利用の場合、重要なのは新規の%(new)s語です。"
 
-msgid "In a chat, add Word Counter from the + menu and ask your question."
-msgstr "チャットで、+メニューからWord Counterを追加して質問してください。"
+msgid "In a chat, add Website Word Counter from the + menu and ask your question."
+msgstr "チャットで、+メニューからWebsite Word Counterを追加して質問してください。"
 
 msgid "In a terminal, add the server with your key in a header:"
 msgstr "ターミナルで、ヘッダーにキーを指定してサーバーを追加します。"
@@ -1489,11 +1492,11 @@ msgid "Languages: All"
 msgstr "言語： すべて"
 
 msgid ""
-"Leave the advanced settings empty and add it. In a chat, make sure Word "
-"Counter is switched on in the tools menu. On the Free plan Claude allows "
-"one custom connector."
+"Leave the advanced settings empty and add it. In a chat, make sure "
+"Website Word Counter is switched on in the tools menu. On the Free plan "
+"Claude allows one custom connector."
 msgstr ""
-"詳細設定は空欄のまま追加してください。チャットで、ツールメニューからWord "
+"詳細設定は空欄のまま追加してください。チャットで、ツールメニューからWebsite Word "
 "Counterがオンになっていることを確認してください。Freeプランでは、Claudeでカスタムコネクタを1つ利用できます。"
 
 msgid "Left out"
@@ -1652,8 +1655,8 @@ msgstr "一度に取得するページ数が増え、キューより先に処理
 msgid "Most repeated text"
 msgstr "最も繰り返し使われているテキスト"
 
-msgid "Name it Word Counter and paste your personal URL:"
-msgstr "Word Counterと名付けて、個人用URLを貼り付けてください。"
+msgid "Name it Website Word Counter and paste your personal URL:"
+msgstr "Website Word Counterと名付けて、個人用URLを貼り付けてください。"
 
 #. Translators: write the numbers the way your language does.
 msgid ""
@@ -1807,11 +1810,11 @@ msgstr "古い順 →"
 msgid ""
 "On its own, an assistant estimates from the pages it opens — or, in "
 "Claude Code, writes a one-off crawler that counts the menu on every page."
-" Word Counter follows every link and the sitemap until there is nothing "
-"left to read."
+" Website Word Counter follows every link and the sitemap until there is "
+"nothing left to read."
 msgstr ""
 "単独では、アシスタントは開いたページから推定します。あるいはClaude "
-"Codeでは、各ページのメニューを数える使い捨てのクローラーを作成します。Word "
+"Codeでは、各ページのメニューを数える使い捨てのクローラーを作成します。Website Word "
 "Counterは、読み取るものがなくなるまで、すべてのリンクとサイトマップをたどります。"
 
 msgid ""
@@ -2871,22 +2874,62 @@ msgstr "サーバーがビジー状態のときは順番を待ちます。"
 msgid ""
 "We tried it on our own site. Asked how many words wxrks.com has, Claude "
 "Code wrote a crawler, fetched the pages its sitemap lists and counted "
-"every word in their HTML. Word Counter counted the same site, the same "
-"day."
+"every word in their HTML. Website Word Counter counted the same site, the"
+" same day."
 msgstr ""
 "自社サイトで試しました。wxrks.comの単語数を尋ねられたClaude "
-"Codeは、クローラーを作成し、サイトマップに記載されたページを取得して、HTML内のすべての単語を数えました。Word "
+"Codeは、クローラーを作成し、サイトマップに記載されたページを取得して、HTML内のすべての単語を数えました。Website Word "
 "Counterは同じサイトを同じ日にカウントしました。"
 
 msgid "Web pages only."
 msgstr "ウェブページのみ。"
 
-#. Translators: what people search for when they want this tool, shown first
-#. in the front page's title ("Website Word Counter — Count every word on a
-#. website") and as a small line over its headline. Use the phrase people in
-#. your language would type.
+#. Translators: the product's name, in titles and running text (the logo
+#. keeps it as written). Keep it as written; translate it only where your
+#. market knows the product by a translated name.
+msgid "Website Word Counter"
+msgstr "Website Word Counter"
+
+#. Translators: not the product's name here, but what people in your
+#. language type into a search box when they want a tool like this. Shown
+#. first in the front page's title and as a small line over its headline.
+msgctxt "search phrase"
 msgid "Website Word Counter"
 msgstr "ウェブサイトの単語数カウンター"
+
+msgid ""
+"Website Word Counter checks for identical text, pages that identify "
+"another URL as their original, and URLs that differ only by tracking or "
+"sign-in parameters. Duplicates are listed separately."
+msgstr ""
+"Website Word "
+"Counterは、同一のテキスト、別のURLを正規URLとして指定しているページ、トラッキングまたはサインインのパラメーターのみが異なるURLをチェックします。重複は個別に表示されます。"
+
+msgid ""
+"Website Word Counter detects the starting page’s language and skips "
+"translated versions under folders such as /fr/ and /de/, helping you "
+"scope one language at a time."
+msgstr ""
+"Website Word "
+"Counterは開始ページの言語を検出し、/fr/や/de/などのフォルダー内にある翻訳版をスキップするため、一度に1つの言語に絞って範囲を設定できます。"
+
+msgid "Website Word Counter for Claude and ChatGPT (MCP server)"
+msgstr "ClaudeおよびChatGPT向けWebsite Word Counter（MCPサーバー）"
+
+msgid ""
+"Website Word Counter opens your site’s linked pages in a real browser and"
+" adds up the main content. You get a total, a breakdown and a clearer "
+"picture of what’s ahead."
+msgstr ""
+"Website Word "
+"Counterは、実際のブラウザーでサイト内のリンク先ページを開き、メインコンテンツの単語数を合計します。合計、内訳、そして今後の見通しをより明確に把握できます。"
+
+msgid ""
+"Website Word Counter’s MCP server crawls every page and gives your "
+"assistant the real total — not a guess from the homepage."
+msgstr ""
+"Website Word "
+"CounterのMCPサーバーはすべてのページをクロールし、ホームページからの推測ではなく、実際の合計をアシスタントに提供します。"
 
 msgid "What about very large sites?"
 msgstr "非常に大規模なサイトの場合はどうなりますか？"
@@ -2951,44 +2994,6 @@ msgstr "ChatGPTやClaudeに聞けばよいのでは？"
 msgid "Why your assistant needs it"
 msgstr "アシスタントに必要な理由"
 
-#. Translators: the product's name, in titles and running text (the logo
-#. keeps it as written). Translate it only where your market knows the
-#. product by a translated name.
-msgid "Word Counter"
-msgstr "Word Counter"
-
-msgid ""
-"Word Counter checks for identical text, pages that identify another URL "
-"as their original, and URLs that differ only by tracking or sign-in "
-"parameters. Duplicates are listed separately."
-msgstr ""
-"Word "
-"Counterは、同一のテキスト、別のURLを正規URLとして指定しているページ、トラッキングまたはサインインのパラメーターのみが異なるURLをチェックします。重複は個別に表示されます。"
-
-msgid ""
-"Word Counter detects the starting page’s language and skips translated "
-"versions under folders such as /fr/ and /de/, helping you scope one "
-"language at a time."
-msgstr ""
-"Word "
-"Counterは開始ページの言語を検出し、/fr/や/de/などのフォルダー内にある翻訳版をスキップするため、一度に1つの言語に絞って範囲を設定できます。"
-
-msgid "Word Counter for Claude and ChatGPT (MCP server)"
-msgstr "ClaudeおよびChatGPT向けWord Counter（MCPサーバー）"
-
-msgid ""
-"Word Counter opens your site’s linked pages in a real browser and adds up"
-" the main content. You get a total, a breakdown and a clearer picture of "
-"what’s ahead."
-msgstr ""
-"Word "
-"Counterは、実際のブラウザーでサイト内のリンク先ページを開き、メインコンテンツの単語数を合計します。合計、内訳、そして今後の見通しをより明確に把握できます。"
-
-msgid ""
-"Word Counter’s MCP server crawls every page and gives your assistant the "
-"real total — not a guess from the homepage."
-msgstr "Word CounterのMCPサーバーはすべてのページをクロールし、ホームページからの推測ではなく、実際の合計をアシスタントに提供します。"
-
 msgid "Word count · project"
 msgstr "単語数 · プロジェクト"
 
@@ -3015,11 +3020,11 @@ msgstr "あらゆるウェブサイトに対応します。"
 
 msgid ""
 "Yes. It’s free to use, and you can start without signing up. Larger sites"
-" ask you to sign in with Google to finish. Word Counter is also open "
-"source, so you can run it on your own server."
+" ask you to sign in with Google to finish. Website Word Counter is also "
+"open source, so you can run it on your own server."
 msgstr ""
-"はい。無料でご利用いただけます。登録せずに始められます。大規模なサイトでは、完了するためにGoogleでのログインが求められます。Word "
-"Counterはオープンソースでもあるため、ご自身のサーバーで実行できます。"
+"はい。無料でご利用いただけます。登録せずに始められます。大規模なサイトでは、完了するためにGoogleでのログインが求められます。Website "
+"Word Counterはオープンソースでもあるため、ご自身のサーバーで実行できます。"
 
 #, python-format
 msgid ""
@@ -3040,12 +3045,14 @@ msgid ""
 "automatically, and we'll email you when it's done."
 msgstr "現在サーバーが混み合っています。あなたは待ち行列の#%(n)s番目です。これは自動的に開始され、完了するとメールでお知らせします。"
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because someone shared a %(product)s report with you."
 msgstr "誰かがあなたと%(product)sのレポートを共有したため、このメールが届いています。"
 
-#. Translators: %(product)s is the product's name, such as "Word Counter".
+#. Translators: %(product)s is the product's name, such as "Website Word
+#. Counter".
 #, python-format
 msgid "You're getting this because you started this crawl on %(product)s."
 msgstr "このクロールを %(product)s で開始したため、このメッセージを受け取っています。"

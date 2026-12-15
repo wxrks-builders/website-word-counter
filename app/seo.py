@@ -28,8 +28,8 @@ FAQ: tuple[tuple[str, str, str, str | None], ...] = (
         "globe",
         N_("How do I count the words on a website?"),
         N_(
-            "Enter the site’s address above and start the count. Word Counter opens every "
-            "page it can reach, counts the words on each one, and gives you the website’s "
+            "Enter the site’s address above and start the count. Website Word Counter opens "
+            "every page it can reach, counts the words on each one, and gives you the website’s "
             "word count in total, by folder and by page. Menus and footers are left out, "
             "and each page is counted once."
         ),
@@ -63,8 +63,8 @@ FAQ: tuple[tuple[str, str, str, str | None], ...] = (
         N_("Is the website word counter free?"),
         N_(
             "Yes. It’s free to use, and you can start without signing up. Larger sites ask "
-            "you to sign in with Google to finish. Word Counter is also open source, so you "
-            "can run it on your own server."
+            "you to sign in with Google to finish. Website Word Counter is also open source, "
+            "so you can run it on your own server."
         ),
         "counter",
     ),
@@ -112,8 +112,9 @@ def structured_data(surface, lang: str, url: str, cards: list[tuple[str, str, st
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "publisher": PUBLISHER,
     }
+    # The search phrase, in a language whose words for it differ from the name.
     alternate_name = i18n.if_translated(lang, surface.search_name)
-    if alternate_name:
+    if alternate_name and alternate_name != app["name"]:
         app["alternateName"] = alternate_name
     graph: list[dict] = [app]
     if cards:

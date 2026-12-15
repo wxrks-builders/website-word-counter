@@ -57,7 +57,7 @@ def sent(monkeypatch):
 
     monkeypatch.setattr(notifications, "MAILGUN_API_KEY", "key")
     monkeypatch.setattr(notifications, "MAILGUN_DOMAIN", "mg.example.com")
-    monkeypatch.setattr(notifications, "MAILGUN_FROM", "Word Counter <n@mg.example.com>")
+    monkeypatch.setattr(notifications, "MAILGUN_FROM", "Website Word Counter <n@mg.example.com>")
     monkeypatch.setattr(notifications, "httpx", FakeHttpx)
     return captured
 

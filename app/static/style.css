@@ -138,7 +138,7 @@ a.logo:hover { color: var(--text); text-decoration: none; }
 .logo-img { height: 28px; width: auto; display: block; flex-shrink: 0; }
 .logo-img.lg { height: 45px; }
 /* Divider between the company mark and the product name, so "wxrks" reads as
-   the brand and "Word Counter" as the thing you're looking at. */
+   the brand and "Website Word Counter" as the thing you're looking at. */
 .logo-sep { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
 .logo-name { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
 .logo-name.lg { font-size: 28px; letter-spacing: -0.5px; }
