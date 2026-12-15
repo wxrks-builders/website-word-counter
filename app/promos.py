@@ -202,7 +202,7 @@ def wxrks_pitch(run: RunRecord | None, surface, mode: str, preview: bool = False
     being made — but withholding it from owners meant the person who opens this
     app every day never saw it, so new copy shipped unread.
 
-    Counter surface only: someone who came through Site to Markdown is building
+    Counter surface only: someone who came through Website to Markdown is building
     a retrieval pipeline, not shopping for translation.
     """
     if run is None:

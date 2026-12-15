@@ -31,7 +31,7 @@
       {{ _('Same crawler, same counting, same reports. Pro fetches %(pro)s at once instead of %(free)s, and starts ahead of everyone else when the queue is busy. One subscription covers both %(counter)s and %(markdown)s — they’re the same account.',
            pro=('<strong>%s</strong>' | safe) % ngettext('%(n)s page', '%(n)s pages', pro_concurrency, n=num(pro_concurrency)),
            free=('<strong>' ~ num(free_concurrency) ~ '</strong>') | safe,
-           counter=_('Website Word Counter'), markdown=_('Site to Markdown')) }}
+           counter=_('Website Word Counter'), markdown=_('Website to Markdown')) }}
     </p>
 
     <div class="plan-grid">

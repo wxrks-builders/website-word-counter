@@ -110,12 +110,31 @@ class TestTheTitleSaysWhatPeopleSearchFor:
             assert _title(html).startswith(phrase), (lang, _title(html))
             assert _h1(html).startswith(phrase), (lang, _h1(html))
 
-    def test_the_markdown_site_is_untouched(self, client):
+    def test_the_markdown_site_says_what_people_search_for_too(self, client):
+        """People type "website to markdown", so that is its name, its title
+        and the small line over its headline. It carries no structured data."""
         client.headers["host"] = surfaces.MARKDOWN.host
         html = client.get("/").text
-        assert _title(html).startswith("Site to Markdown")
+        assert _title(html).startswith("Website to Markdown")
+        assert _h1(html).startswith("Website to Markdown"), _h1(html)
+        assert "Website Word Counter —" not in _title(html)
         assert "application/ld+json" not in html
-        assert "home-kicker" not in html
+
+    def test_the_markdown_name_stays_as_written_in_every_language(self):
+        for lang in i18n.LANGUAGES:
+            assert i18n.gettext_for(lang)(surfaces.MARKDOWN.name) == "Website to Markdown", lang
+
+    def test_a_published_language_leads_the_markdown_site_with_its_own_phrase(self, client):
+        client.headers["host"] = surfaces.MARKDOWN.host
+        for lang in i18n.published_languages():
+            if lang == i18n.DEFAULT_LANG:
+                continue
+            phrase = i18n.if_translated(lang, surfaces.MARKDOWN.search_name)
+            assert phrase and phrase != "Website to Markdown", lang
+            assert "Markdown" in phrase, (lang, phrase)
+            html = client.get(f"/{lang}/").text
+            assert _title(html).startswith(phrase), (lang, _title(html))
+            assert _h1(html).startswith(phrase), (lang, _h1(html))
 
 
 class TestATranslatedPageKeepsItsTranslation:
@@ -135,7 +154,7 @@ class TestATranslatedPageKeepsItsTranslation:
         assert i18n.first_translated("de", "new", "old") == "neu"
 
     def test_a_surface_without_a_search_name_falls_back_to_its_name(self):
-        assert i18n.first_translated("en", "", "Site to Markdown") == "Site to Markdown"
+        assert i18n.first_translated("en", "", "Website to Markdown") == "Website to Markdown"
 
     def test_a_line_the_page_can_do_without_is_left_out_until_translated(self, monkeypatch):
         """The line over the headline: a gap reads better than English there."""

@@ -2,7 +2,7 @@
 
 Count every word on a website, page by page and folder by folder, before you
 quote, translate or rewrite it. The same app also exports a whole site as clean
-Markdown (Site to Markdown).
+Markdown (Website to Markdown).
 
 It runs free at **[wordcount.wxrks.com](https://wordcount.wxrks.com)**. This
 repository is the code behind it, under the [AGPL-3.0](LICENSE).
@@ -114,7 +114,7 @@ safe to ship.
 | `app/url_policy.py` | Which links are followed, and which addresses are the same page |
 | `app/projects.py`, `app/consolidation.py` | Counting several crawls together |
 | `app/mcp_server.py` | The tools assistants call |
-| `app/surfaces.py` | The two products (Website Word Counter, Site to Markdown) and their hostnames |
+| `app/surfaces.py` | The two products (Website Word Counter, Website to Markdown) and their hostnames |
 | `app/templates/`, `app/static/` | Pages, styles and scripts |
 | `webgl/` | Source of the front page's WebGL hero (built into `app/static/hero-webgl.js`) |
 | `tests/` | The test suite |

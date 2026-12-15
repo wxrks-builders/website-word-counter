@@ -49,7 +49,7 @@ class Surface:
     old_hosts: tuple[str, ...] = ()
     # What people type into a search box when they want this, in each
     # language's own words. Leads the front page's title and sits over its
-    # headline. In English that is the counter's name, so only its translations
+    # headline. In English that is the product's name, so only its translations
     # differ from the name; empty means the name above already says it.
     search_name: str | tuple[str, str] = ""
     # The front page's description in search results; empty means the
@@ -150,9 +150,10 @@ COUNTER = Surface(
 MARKDOWN = Surface(
     key="markdown",
     host=os.environ.get("MARKDOWN_HOST", "markdown.wxrks.com"),
-    # Translators: the name of the companion product. Markdown is a file
-    # format and stays as written.
-    name=N_("Site to Markdown"),
+    # Translators: the name of the companion product. Keep it as written;
+    # translate it only where your market knows the product by a translated
+    # name. Markdown is a file format and stays as written.
+    name=N_("Website to Markdown"),
     tagline=N_("Turn any website into clean Markdown"),
     headline=N_("Your website, as clean text a language model can actually read."),
     lede=N_(
@@ -201,10 +202,18 @@ MARKDOWN = Surface(
         "Crawl any website and export every page as clean Markdown in a single ZIP. Main "
         "content only — ready to feed a language model, a RAG pipeline or a CMS migration."
     ),
-    og_image="/static/brand/og-markdown.png?v=2",
+    og_image="/static/brand/og-markdown.png?v=3",
     default_capture_markdown=True,
     demo_run_id=os.environ.get("MARKDOWN_DEMO_RUN_ID", ""),
     old_hosts=_hosts("MARKDOWN_OLD_HOSTS", "markdown.wxrks.app"),
+    # People looking for this type "website to markdown", which is why the
+    # product is named that. As with the counter, other languages keep the name
+    # as written and say the search phrase in their own words.
+    # Translators: not the product's name here, but what people in your
+    # language type into a search box when they want to turn a website into
+    # Markdown. Shown first in the front page's title and as a small line over
+    # its headline. Markdown stays as written.
+    search_name=NP_("search phrase", "Website to Markdown"),
 )
 
 

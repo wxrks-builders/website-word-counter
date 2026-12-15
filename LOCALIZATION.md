@@ -100,14 +100,15 @@ Also English by decision, inside files that are otherwise translated:
 - Platform names the crawler detects (WordPress, Webflow, Contentful, …)
 - The brand lockup in the header (`translate="no"`)
 
-Website Word Counter, Site to Markdown and Pro are names: translate around
+Website Word Counter, Website to Markdown and Pro are names: translate around
 them, not through them, unless a language's convention says otherwise. Decide
 that per language with wxrks and record it here.
 
-"Website Word Counter" is in the catalogue twice. Without a context it is the
-name, kept as written in all ten languages. With the context `search phrase`
-it is what people type into a search box, which each language says in its own
-words (the front page's title and the small line over its headline).
+"Website Word Counter" and "Website to Markdown" are each in the catalogue
+twice. Without a context it is the name, kept as written in all ten languages.
+With the context `search phrase` it is what people type into a search box,
+which each language says in its own words (the front page's title and the
+small line over its headline).
 
 ## Glossary
 
@@ -173,3 +174,5 @@ addresses the reader the way wxrks.com does, so the two sites sound alike:
 - 2026-12-15: the product is named Website Word Counter (it was Word Counter),
   after what people search for. The name stays as written in every language;
   each language's own search phrase is a separate catalogue entry.
+- 2026-12-15: the Markdown product is named Website to Markdown (it was Site
+  to Markdown), for the same reason and with the same two catalogue entries.

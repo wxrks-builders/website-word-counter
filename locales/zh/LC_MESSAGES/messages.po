@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 10:53-0500\n"
+"POT-Creation-Date: 2026-12-15 12:27-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -2439,11 +2439,6 @@ msgstr "网站"
 msgid "Site password"
 msgstr "网站密码"
 
-#. Translators: the name of the companion product. Markdown is a file
-#. format and stays as written.
-msgid "Site to Markdown"
-msgstr "Site to Markdown"
-
 msgid "Site username"
 msgstr "网站用户名"
 
@@ -2930,6 +2925,20 @@ msgid ""
 "Website Word Counter’s MCP server crawls every page and gives your "
 "assistant the real total — not a guess from the homepage."
 msgstr "Website Word Counter 的 MCP 服务器会抓取每个页面，并向您的助手提供实际总数，而不是根据首页估算的数字。"
+
+#. Translators: the name of the companion product. Keep it as written;
+#. translate it only where your market knows the product by a translated
+#. name. Markdown is a file format and stays as written.
+msgid "Website to Markdown"
+msgstr "Website to Markdown"
+
+#. Translators: not the product's name here, but what people in your
+#. language type into a search box when they want to turn a website into
+#. Markdown. Shown first in the front page's title and as a small line over
+#. its headline. Markdown stays as written.
+msgctxt "search phrase"
+msgid "Website to Markdown"
+msgstr "网站转 Markdown"
 
 msgid "What about very large sites?"
 msgstr "超大型网站呢？"

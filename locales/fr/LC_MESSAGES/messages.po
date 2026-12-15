@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 10:53-0500\n"
+"POT-Creation-Date: 2026-12-15 12:27-0500\n"
 "PO-Revision-Date: 2026-08-20 10:34-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -2866,11 +2866,6 @@ msgstr "Site"
 msgid "Site password"
 msgstr "Mot de passe du site"
 
-#. Translators: the name of the companion product. Markdown is a file
-#. format and stays as written.
-msgid "Site to Markdown"
-msgstr "Site to Markdown"
-
 msgid "Site username"
 msgstr "Nom d’utilisateur du site"
 
@@ -3458,6 +3453,20 @@ msgstr ""
 "Le serveur MCP de Website Word Counter explore chaque page et fournit à "
 "votre assistant le total réel — pas une estimation basée sur la page "
 "d’accueil."
+
+#. Translators: the name of the companion product. Keep it as written;
+#. translate it only where your market knows the product by a translated
+#. name. Markdown is a file format and stays as written.
+msgid "Website to Markdown"
+msgstr "Website to Markdown"
+
+#. Translators: not the product's name here, but what people in your
+#. language type into a search box when they want to turn a website into
+#. Markdown. Shown first in the front page's title and as a small line over
+#. its headline. Markdown stays as written.
+msgctxt "search phrase"
+msgid "Website to Markdown"
+msgstr "Site web en Markdown"
 
 msgid "What about very large sites?"
 msgstr "Qu’en est-il des sites très volumineux ?"

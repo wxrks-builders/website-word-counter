@@ -67,7 +67,7 @@ Rules that keep the app running:
 4. **Short strings live in small chips.** Anything under ~20 characters in
    English probably sits in a pill or button; German and French run long, and
    a 50-character label will look wrong even though nothing breaks.
-5. Product names — Website Word Counter, Site to Markdown, wxrks, Pro — are names.
+5. Product names — Website Word Counter, Website to Markdown, wxrks, Pro — are names.
    Translate around them, not through them, unless local convention says
    otherwise. The glossary and tone per language are in LOCALIZATION.md.
 6. Separators (·, ⟶) are layout, keep them. Arrows that point along the

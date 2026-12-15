@@ -364,7 +364,7 @@ class TestPseudoSweep:
     ALLOWED = {
         # Named in themselves by design (the language picker), product names,
         # and data the page is about.
-        "wxrks", "Website Word Counter", "Site to Markdown", "EN", "ZZ", "Pro", "Admin",
+        "wxrks", "Website Word Counter", "Website to Markdown", "EN", "ZZ", "Pro", "Admin",
         "English", "Deutsch", "Español", "Français", "Italiano", "Português",
         "Svenska", "العربية", "日本語", "한국어", "中文", "Example", "R", "Rodrigo",
     }
