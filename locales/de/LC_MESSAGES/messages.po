@@ -1466,8 +1466,8 @@ msgid ""
 "Free with a Website Word Counter account. Works with Claude Code, Claude,"
 " ChatGPT, Cursor, VS Code and any app that speaks MCP."
 msgstr ""
-"Kostenlos mit einem Website Word Counter-Konto. Funktioniert mit Claude "
-"Code, Claude, ChatGPT, Cursor, VS Code und jeder App, die MCP "
+"Kostenlos mit einem Konto bei Website Word Counter. Funktioniert mit "
+"Claude Code, Claude, ChatGPT, Cursor, VS Code und jeder App, die MCP "
 "unterstützt."
 
 #. %(n)s is a number of words (the size at which a guest crawl pauses).
