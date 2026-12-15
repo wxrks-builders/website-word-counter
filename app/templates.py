@@ -47,7 +47,7 @@ _SUGGEST_SWITCH = N_("Switch to %(language)s")
 # Translators: the banner's button that keeps the English page and hides the banner.
 _SUGGEST_DISMISS = N_("Stay in English")
 
-SOURCE_CODE_URL = os.environ.get("SOURCE_CODE_URL", "https://github.com/wxrks-builders/word-counter")
+SOURCE_CODE_URL = os.environ.get("SOURCE_CODE_URL", "https://github.com/wxrks-builders/website-word-counter")
 
 
 def _globals(request: Request) -> dict:

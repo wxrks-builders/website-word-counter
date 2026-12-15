@@ -73,8 +73,8 @@ and the hostnames each product answers on.
 ### With Docker
 
 ```sh
-docker build -t word-counter .
-docker run -p 8000:8000 --env-file .env -v "$PWD/data:/app/data" word-counter
+docker build -t website-word-counter .
+docker run -p 8000:8000 --env-file .env -v "$PWD/data:/app/data" website-word-counter
 ```
 
 Keep it to one container and one worker: crawl progress lives in process
