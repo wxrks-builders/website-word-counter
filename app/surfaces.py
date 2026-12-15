@@ -25,7 +25,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
-from app.i18n import N_
+from app.i18n import N_, NP_
 
 
 @dataclass(frozen=True)
@@ -47,10 +47,13 @@ class Surface:
     # Hostnames this surface used to live on. Requests there are still this
     # surface's; see moved_from() for when they're redirected instead.
     old_hosts: tuple[str, ...] = ()
-    # What people type into a search box when they want this, where that isn't
-    # the product's name. Leads the front page's title and its description;
-    # empty means the name and description above already say it.
-    search_name: str = ""
+    # What people type into a search box when they want this, in each
+    # language's own words. Leads the front page's title and sits over its
+    # headline. In English that is the counter's name, so only its translations
+    # differ from the name; empty means the name above already says it.
+    search_name: str | tuple[str, str] = ""
+    # The front page's description in search results; empty means the
+    # description above.
     search_description: str = ""
 
     @property
@@ -70,11 +73,12 @@ COUNTER = Surface(
     key="counter",
     host=os.environ.get("COUNTER_HOST", "wordcount.wxrks.com"),
     # Translators: the product's name, in titles and running text (the logo
-    # keeps it as written). Translate it only where your market knows the
-    # product by a translated name.
-    name=N_("Word Counter"),
+    # keeps it as written). Keep it as written; translate it only where your
+    # market knows the product by a translated name.
+    name=N_("Website Word Counter"),
     # Translators: shown after the product name in page titles
-    # ("Word Counter — Count every word on a website") and on the sign-in page.
+    # ("Website Word Counter — Count every word on a website") and on the
+    # sign-in page.
     tagline=N_("Count every word on a website"),
     headline=N_("Nobody knows how many words are on their website."),
     lede=N_(
@@ -121,18 +125,19 @@ COUNTER = Surface(
     ),
     # ?v= changes with the image, so social networks fetch it again instead of
     # showing their cached copy (they cache by URL).
-    og_image="/static/brand/og-counter.png?v=2",
+    og_image="/static/brand/og-counter.png?v=3",
     default_capture_markdown=False,
     demo_run_id=os.environ.get("COUNTER_DEMO_RUN_ID", ""),
     old_hosts=_hosts("COUNTER_OLD_HOSTS", "wordcount.wxrks.app,wordcounter.wxrks.app"),
     # "Word counter" alone is the box you paste an essay into. People looking
-    # for this type "website word counter" or "website word count", and the
-    # front page has to say it in those words to be found.
-    # Translators: what people search for when they want this tool, shown first
-    # in the front page's title ("Website Word Counter — Count every word on a
-    # website") and as a small line over its headline. Use the phrase people in
-    # your language would type.
-    search_name=N_("Website Word Counter"),
+    # for this type "website word counter" or "website word count", which is
+    # why the product is named that. Other languages keep the name as written
+    # and say the search phrase in their own words, so the phrase has its own
+    # entry in the catalogue, apart from the name.
+    # Translators: not the product's name here, but what people in your
+    # language type into a search box when they want a tool like this. Shown
+    # first in the front page's title and as a small line over its headline.
+    search_name=NP_("search phrase", "Website Word Counter"),
     # Translators: the front page's description in search results. Keep it
     # under about 155 characters, and start with what the tool is.
     search_description=N_(

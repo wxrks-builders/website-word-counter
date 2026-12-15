@@ -87,7 +87,7 @@ class TestTheGuideIsTranslatable(TestPseudoSweep):
             client.headers["host"] = surfaces.COUNTER.host
             for path in ("/zz/mcp",):
                 bare = self._bare(client.get(path).text)
-                bare = [b for b in bare if "Word Counter" not in b]
+                bare = [b for b in bare if "Website Word Counter" not in b]
                 assert bare == [], f"{path}: unextracted strings {bare}"
 
 

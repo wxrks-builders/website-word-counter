@@ -1,10 +1,10 @@
 """The front page as a search result.
 
-People who want this tool search for a "website word counter". "Word Counter"
-on its own is the box you paste an essay into, so a title that says only that
-is found by the wrong people. These tests hold the page to saying what it is
-in the words people search for, without costing a translated page its
-translation.
+People who want this tool search for a "website word counter". A "word
+counter" on its own is the box you paste an essay into, so the product is named
+Website Word Counter. These tests hold the page to saying what it is in the
+words people search for, in English and in each language's own words, without
+costing a translated page its translation.
 """
 
 import json
@@ -89,10 +89,26 @@ class TestTheTitleSaysWhatPeopleSearchFor:
         assert headline.startswith("Website Word Counter"), headline
         assert "Know how much content" in headline
 
-    def test_other_pages_keep_the_product_name(self, client):
-        """Only the front door is found by search. Sign-in is the product's."""
+    def test_every_page_carries_the_same_name(self, client):
+        """The name is what people search for, so no page shortens it."""
         title = _title(client.get("/login").text)
-        assert "Word Counter" in title and "Website Word Counter" not in title, title
+        assert "Website Word Counter" in title, title
+
+    def test_the_name_stays_as_written_in_every_language(self):
+        """A product name is not translated. What a language types into a
+        search box is a separate entry, in that language's own words."""
+        for lang in i18n.LANGUAGES:
+            assert i18n.gettext_for(lang)(surfaces.COUNTER.name) == "Website Word Counter", lang
+
+    def test_a_published_language_leads_with_its_own_search_phrase(self, client):
+        for lang in i18n.published_languages():
+            if lang == i18n.DEFAULT_LANG:
+                continue
+            phrase = i18n.if_translated(lang, surfaces.COUNTER.search_name)
+            assert phrase and phrase != "Website Word Counter", lang
+            html = client.get(f"/{lang}/").text
+            assert _title(html).startswith(phrase), (lang, _title(html))
+            assert _h1(html).startswith(phrase), (lang, _h1(html))
 
     def test_the_markdown_site_is_untouched(self, client):
         client.headers["host"] = surfaces.MARKDOWN.host
@@ -134,6 +150,31 @@ class TestATranslatedPageKeepsItsTranslation:
         )
         assert i18n.if_translated("de", "Website Word Counter") == "Website-Wortzähler"
 
+    def test_words_with_a_context_are_looked_up_with_it(self, monkeypatch):
+        """The name and the search phrase are the same words in English. The
+        context is what keeps a language's phrase out of its product name."""
+        phrase = i18n.NP_("search phrase", "Website Word Counter")
+        known = {("search phrase", "Website Word Counter"): "Website-Wortzähler"}
+        monkeypatch.setattr(
+            i18n, "pgettext_for", lambda lang: lambda context, message: known.get((context, message), message)
+        )
+        monkeypatch.setattr(i18n, "gettext_for", lambda lang: _only({}))
+        assert i18n.if_translated("de", phrase) == "Website-Wortzähler"
+        assert i18n.if_translated("de", "Website Word Counter") == ""
+        assert i18n.first_translated("de", phrase, "Website Word Counter") == "Website-Wortzähler"
+
+    def test_in_english_the_phrase_is_the_name(self):
+        phrase = i18n.NP_("search phrase", "Website Word Counter")
+        assert i18n.first_translated("en", phrase, "old") == "Website Word Counter"
+        assert i18n.if_translated("en", phrase) == "Website Word Counter"
+
+    def test_a_language_without_the_phrase_falls_back_to_the_name(self, monkeypatch):
+        phrase = i18n.NP_("search phrase", "Website Word Counter")
+        monkeypatch.setattr(i18n, "pgettext_for", lambda lang: lambda context, message: message)
+        monkeypatch.setattr(i18n, "gettext_for", lambda lang: _only({}))
+        assert i18n.if_translated("de", phrase) == ""
+        assert i18n.first_translated("de", phrase, "Website Word Counter") == "Website Word Counter"
+
     def test_the_pseudo_locale_counts_as_translated(self):
         """It wraps every string, which is what makes unextracted text show."""
         assert i18n.is_translated(i18n.PSEUDO_LANG, "anything")
@@ -155,7 +196,10 @@ class TestATranslatedPageKeepsItsTranslation:
             "Why does a crawl take a while?", "What if the site blocks bots?",
         ]
         client.headers["host"] = surfaces.MARKDOWN.host
-        assert "website word counter" not in client.get("/").text.lower()
+        # The counter's name may still appear there, as the other product.
+        page = client.get("/").text
+        assert "Is the website word counter free?" not in page
+        assert "How do I count the words on a website?" not in page
 
     def test_no_language_drops_below_the_publishing_line(self):
         """Six new strings must not unpublish a language that was live."""
@@ -168,8 +212,9 @@ class TestStructuredData:
     def test_it_describes_a_free_web_application(self, client):
         graph = {node["@type"]: node for node in _structured(client.get("/").text)["@graph"]}
         app = graph["WebApplication"]
-        assert app["name"] == "Word Counter"
-        assert app["alternateName"] == "Website Word Counter"
+        assert app["name"] == "Website Word Counter"
+        # In English the name is the search phrase, so there is no second name.
+        assert "alternateName" not in app
         assert app["url"] == surfaces.COUNTER.url("/")
         assert app["offers"]["price"] == "0" and app["isAccessibleForFree"] is True
         assert app["publisher"]["name"] == "wxrks"
@@ -198,3 +243,11 @@ class TestStructuredData:
         data = seo.structured_data(surfaces.COUNTER, "de", surfaces.COUNTER.url("/de/"), seo.faq("de"))
         assert data["@graph"][0]["inLanguage"] == "de-DE"
         assert data["@graph"][0]["url"].endswith("/de/")
+
+    def test_a_language_adds_its_search_phrase_beside_the_name(self):
+        """The name is the same everywhere; the words people search with are
+        the language's own, given as a second name."""
+        app = seo.structured_data(surfaces.COUNTER, "de", surfaces.COUNTER.url("/de/"), [])["@graph"][0]
+        assert app["name"] == "Website Word Counter"
+        if i18n.coverage("de") > 0:
+            assert app["alternateName"] not in ("", "Website Word Counter")

@@ -81,6 +81,18 @@ def N_(message: str) -> str:
     return message
 
 
+def NP_(context: str, message: str) -> tuple[str, str]:
+    """N_ for text that needs a context: the same English words with another
+    meaning, which other languages spell apart.
+
+    Kept as the (context, message) pair, so the helpers below look it up with
+    pgettext. "Website Word Counter" is the product's name, kept as written in
+    every language, and it is also what people type into a search box, which
+    each language says in its own words.
+    """
+    return (context, message)
+
+
 def selectable_languages() -> tuple[str, ...]:
     return LANGUAGES + (PSEUDO_LANG,) if PSEUDO_ENABLED else LANGUAGES
 
@@ -114,7 +126,24 @@ def gettext_for(lang: str):
     return translations_for(lang).gettext
 
 
-def is_translated(lang: str, message: str) -> bool:
+# A message as the helpers below take it: plain text, or the (context, message)
+# pair NP_ makes.
+Message = str | tuple[str, str]
+
+
+def say(lang: str, message: Message) -> str:
+    """`message` in `lang`, with its context when it has one."""
+    if isinstance(message, tuple):
+        context, text = message
+        return pgettext_for(lang)(context, text)
+    return gettext_for(lang)(message)
+
+
+def _source(message: Message) -> str:
+    return message[1] if isinstance(message, tuple) else message
+
+
+def is_translated(lang: str, message: Message) -> bool:
     """Whether `lang` has its own words for `message`. English always does.
 
     Our compile leaves an untranslated message out of the .mo, so gettext
@@ -122,19 +151,19 @@ def is_translated(lang: str, message: str) -> bool:
     like the source reads as missing too, and the callers then fall back to
     words that say the same thing.
     """
-    return lang == DEFAULT_LANG or gettext_for(lang)(message) != message
+    return lang == DEFAULT_LANG or say(lang, message) != _source(message)
 
 
-def if_translated(lang: str, message: str) -> str:
+def if_translated(lang: str, message: Message) -> str:
     """`message` in `lang`, or nothing where the language doesn't have it yet.
 
     For a line a page reads fine without, where a gap is better than a line of
     English in the middle of a translated page.
     """
-    return gettext_for(lang)(message) if message and is_translated(lang, message) else ""
+    return say(lang, message) if message and is_translated(lang, message) else ""
 
 
-def first_translated(lang: str, *messages: str) -> str:
+def first_translated(lang: str, *messages: Message) -> str:
     """The first of `messages` that `lang` can say, translated; else the last.
 
     For a line reworded in English while its translations are still on their
@@ -146,8 +175,8 @@ def first_translated(lang: str, *messages: str) -> str:
     present = [m for m in messages if m]
     for message in present:
         if is_translated(lang, message):
-            return gettext_for(lang)(message)
-    return gettext_for(lang)(present[-1]) if present else ""
+            return say(lang, message)
+    return say(lang, present[-1]) if present else ""
 
 
 def ngettext_for(lang: str):

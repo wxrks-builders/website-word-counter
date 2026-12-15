@@ -246,7 +246,7 @@ def home_pitch(recent_runs, surface) -> dict | None:
     enough to be a translation project, or None.
 
     Gated on the surface being viewed rather than the one the run came from:
-    somebody on the Word Counter home page is in the counting-and-quoting
+    somebody on the Website Word Counter home page is in the counting-and-quoting
     frame of mind whichever door that particular run came through.
     """
     if surface is None or surface.key != surfaces.COUNTER.key:

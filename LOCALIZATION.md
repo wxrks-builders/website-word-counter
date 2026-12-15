@@ -1,7 +1,7 @@
 # LOCALIZATION.md
 
-How Word Counter handles languages. Read this before writing text a person
-will see, and update it when a decision changes.
+How Website Word Counter handles languages. Read this before writing text a
+person will see, and update it when a decision changes.
 
 ## Languages
 
@@ -31,7 +31,7 @@ will see, and update it when a decision changes.
 - Format: gettext, through Babel and Jinja's i18n extension. `_()` for text,
   `ngettext()` for anything with a count, `pgettext()` for a word with two
   meanings ("Crawl" the button, "Crawl" the noun), `N_()` for module-level text
-  translated at render.
+  translated at render, `NP_()` for module-level text that needs a context.
 - Plurals: always `ngettext('%(n)s page', '%(n)s pages', count, n=num(count))` —
   the raw count picks the form, the formatted number fills it, and the English
   singular carries `%(n)s` too. Never `if n == 1`.
@@ -100,9 +100,14 @@ Also English by decision, inside files that are otherwise translated:
 - Platform names the crawler detects (WordPress, Webflow, Contentful, …)
 - The brand lockup in the header (`translate="no"`)
 
-Word Counter, Site to Markdown and Pro are names: translate around them, not
-through them, unless a language's convention says otherwise. Decide that per
-language with wxrks and record it here.
+Website Word Counter, Site to Markdown and Pro are names: translate around
+them, not through them, unless a language's convention says otherwise. Decide
+that per language with wxrks and record it here.
+
+"Website Word Counter" is in the catalogue twice. Without a context it is the
+name, kept as written in all ten languages. With the context `search phrase`
+it is what people type into a search box, which each language says in its own
+words (the front page's title and the small line over its headline).
 
 ## Glossary
 
@@ -165,3 +170,6 @@ addresses the reader the way wxrks.com does, so the two sites sound alike:
 - 2026-11-27: admin pages, articles, MCP output and CSV headers stay English.
 - 2026-11-27: the account's language (used for its emails) is updated only by
   pages the user opens in a language, never by app.js's requests.
+- 2026-12-15: the product is named Website Word Counter (it was Word Counter),
+  after what people search for. The name stays as written in every language;
+  each language's own search phrase is a separate catalogue entry.

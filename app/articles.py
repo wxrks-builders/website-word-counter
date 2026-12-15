@@ -1,7 +1,7 @@
 """The articles: long-form pages under /articles, and the figures they quote.
 
-The numbers here were measured, not invented: WXRKS_COUNT is what Word Counter
-found on wxrks.com for "Claude alone vs. with Word Counter", and the homepage's
+The numbers here were measured, not invented: WXRKS_COUNT is what Website Word Counter
+found on wxrks.com for "Claude alone vs. with Website Word Counter", and the homepage's
 chat mock-up quotes the same figures so the two never disagree.
 """
 
@@ -13,15 +13,15 @@ from babel.numbers import format_currency
 
 from app import i18n, surfaces
 
-# Word Counter's count of wxrks.com, from the run behind the article: the whole
+# Website Word Counter's count of wxrks.com, from the run behind the article: the whole
 # domain, 4 November 2026.
 WXRKS_COUNT = {"words": 2_696_246, "pages": 2_494, "repeated_pct": 39, "new": 1_604_010,
                # What Claude suggested quoting on: without the API docs and the forum.
                "quote_scope": 2_176_673}
 
-# What "Claude alone vs. with Word Counter" measured. Session figures are Claude
+# What "Claude alone vs. with Website Word Counter" measured. Session figures are Claude
 # Code's own (stream-json result: duration, cost, turns, tokens); word counts
-# are from the sessions' answers, Claude's own crawl files and Word Counter's
+# are from the sessions' answers, Claude's own crawl files and Website Word Counter's
 # run. Round 2 is filled in from its session when it ends.
 EXPERIMENT = {
     "published_label": "4 November 2026",
@@ -61,7 +61,7 @@ EXPERIMENT = {
         "After <strong>52 minutes, 79 tool calls and $5.96</strong> it delivered a thorough report: 2,242,781 words on "
         "the 1,152 English pages, 700,928 of them menus and footers and 1,541,853 of page content; 1,114,098 new words "
         "after removing repeats, a 50.3% repetition rate; and the same for all ten translations.",
-        "That is serious work, and its numbers for the main site are in the same range as Word Counter’s. It also "
+        "That is serious work, and its numbers for the main site are in the same range as Website Word Counter’s. It also "
         "fetched nine times the pages an English quote needs, took the sitemap for the whole website — so the help "
         "center, the docs and the community never came up — and the next site starts from zero again.",
     ],
@@ -78,7 +78,7 @@ EXPERIMENT = {
         "subdomain_words": 977_534, "subdomain_pages": 1_444,
         "img_w": 1600, "img_h": 3020,
     },
-    # The 1,021 pages both crawls fetched: Claude's script against Word Counter.
+    # The 1,021 pages both crawls fetched: Claude's script against Website Word Counter.
     "common": {"pages": 1_021, "claude": 2_166_342, "word_counter": 1_691_655, "more_pct": 28.1,
                "median_extra": 478},
     "report_imgs": {"summary": (1600, 305), "repetition": (1600, 1524), "folders": (1600, 790),
@@ -113,8 +113,8 @@ def _comparison() -> dict:
     return {
         "columns": [
             {"name": "An assistant on its own", "sub": "Measured with Claude Code. A chat app without a terminal can do less."},
-            {"name": "The Word Counter website", "sub": f"{surfaces.COUNTER.host}, in your browser"},
-            {"name": "Your assistant + Word Counter", "sub": "Claude, ChatGPT, Cursor or VS Code, through the MCP server"},
+            {"name": "Website Word Counter", "sub": f"{surfaces.COUNTER.host}, in your browser"},
+            {"name": "Your assistant + Website Word Counter", "sub": "Claude, ChatGPT, Cursor or VS Code, through the MCP server"},
         ],
         "groups": [
             {"name": "What gets counted", "rows": [
@@ -127,7 +127,7 @@ def _comparison() -> dict:
                     ("no", "curl and web-fetch tools read the HTML the server sends: text a script adds later is "
                            "missed, and hidden text is counted."),
                     ("yes", "Every page is opened in a real browser and counted once it has loaded."),
-                    ("yes", "The same browser, on Word Counter’s servers.")),
+                    ("yes", "The same browser, on Website Word Counter’s servers.")),
                 row("Pages the sitemap doesn’t list",
                     ("partly", f"Up to the script it writes. On wxrks.com it trusted the sitemap and missed "
                                f"{wf['subdomains']} subdomains: {wf['subdomain_words']:,} words."),
@@ -158,8 +158,8 @@ def _comparison() -> dict:
                 row("Runs without your computer",
                     ("no", "Claude Code crawls from your computer, through your connection, while the session "
                            "stays open. A chat app usually can’t run a crawler at all."),
-                    ("yes", "On Word Counter’s servers. Close the tab; signed in, you get an email when it’s done."),
-                    ("yes", "On Word Counter’s servers. Your assistant checks in, or you ask again later.")),
+                    ("yes", "On Website Word Counter’s servers. Close the tab; signed in, you get an email when it’s done."),
+                    ("yes", "On Website Word Counter’s servers. Your assistant checks in, or you ask again later.")),
                 row("First answer for wxrks.com",
                     (None, f"{_minutes(aq['seconds'])}, ${aq['cost']:.2f}"),
                     (None, "Under a minute: the same estimate, live on the page. No AI usage."),
@@ -209,7 +209,7 @@ def _comparison() -> dict:
                 row("What you need",
                     (None, "An AI subscription or API credit"),
                     (None, "A browser. No account to start; a free one for the full count."),
-                    (None, "A free Word Counter account, and your AI app")),
+                    (None, "A free Website Word Counter account, and your AI app")),
             ]},
         ],
     }
@@ -267,7 +267,7 @@ ARTICLES = [
     Article(
         slug="how-many-words-claude-vs-word-counter",
         template="articles/claude_vs_word_counter.html",
-        title="How many words does a website have? Claude alone vs. Claude with Word Counter",
+        title="How many words does a website have? Claude alone vs. Claude with Website Word Counter",
         description=("We asked Claude Code how many words wxrks.com has — on its own, and connected to Word "
                      "Counter's MCP server — measured the answers, the time, the cost and the accuracy, and compared "
                      "all three ways to count a website."),

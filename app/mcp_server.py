@@ -1,4 +1,4 @@
-"""The Word Counter as an MCP server: Claude, ChatGPT, Cursor and any other
+"""The Website Word Counter as an MCP server: Claude, ChatGPT, Cursor and any other
 assistant that speaks the Model Context Protocol can count the words on a
 website, follow the count while it runs, and read the result.
 
@@ -31,7 +31,7 @@ from app.job_store import JOBS, QUEUE, get_job
 from app.models import CrawlRequest, User
 
 SERVER_NAME = "word-counter"
-SERVER_TITLE = "Word Counter by wxrks"
+SERVER_TITLE = "Website Word Counter by wxrks"
 SERVER_VERSION = "1.0.0"
 MODERN = "2026-07-28"
 LEGACY = ("2025-11-25", "2025-06-18", "2025-03-26")
@@ -46,7 +46,7 @@ _SCOPE_NAMES = {value: key for key, value in SCOPES.items()}
 RUNNING = ("starting", "queued", "crawling", "resuming")
 
 INSTRUCTIONS = (
-    "Word Counter crawls every page of a website and counts the words a visitor reads — main text, "
+    "Website Word Counter crawls every page of a website and counts the words a visitor reads — main text, "
     "not menus, footers or forms; duplicate pages once — with an estimate of how much of it repeats. "
     "Use count_words with the site's address. Small sites finish within the call; for larger ones the "
     "result says the count is still running: call get_word_count with the run_id until it's done. "
@@ -259,7 +259,7 @@ def _result(text: str, data: dict | None = None, error: bool = False) -> dict:
 async def call_tool(name: str, arguments: dict, user: User | None, backend: Backend) -> dict:
     if user is None:
         return _result(
-            "This Word Counter connection has no key, so it can't count yet. Get a personal connection URL "
+            "This Website Word Counter connection has no key, so it can't count yet. Get a personal connection URL "
             f"(free account) at {backend.site_url('/mcp/connect')} and add it to your app in place of this "
             "one — or, in Claude Code, pass the key as an Authorization: Bearer header.",
             {"error": "no_key", "connect_url": backend.site_url("/mcp/connect")}, error=True)

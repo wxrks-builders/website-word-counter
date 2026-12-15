@@ -36,5 +36,5 @@ A few things this code relies on, worth knowing before changing them:
 
 ## License of contributions
 
-Word Counter is licensed under the AGPL-3.0. By opening a pull request you
+Website Word Counter is licensed under the AGPL-3.0. By opening a pull request you
 agree that your contribution is licensed under the same terms.

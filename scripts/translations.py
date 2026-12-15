@@ -44,7 +44,7 @@ LANGS = ("ar", "de", "es", "fr", "it", "ja", "ko", "pt", "sv", "zh")
 PLACEHOLDER_RE = re.compile(r"%\([a-zA-Z_]+\)s")
 
 TRANSLATING_MD = """\
-# Translating Word Counter
+# Translating Website Word Counter
 
 Ten gettext catalogues, one per language: ar de es fr it ja ko pt sv zh.
 `msgid` is the English source — **never edit it, it is the key**. `msgstr` is
@@ -67,7 +67,7 @@ Rules that keep the app running:
 4. **Short strings live in small chips.** Anything under ~20 characters in
    English probably sits in a pill or button; German and French run long, and
    a 50-character label will look wrong even though nothing breaks.
-5. Product names — Word Counter, Site to Markdown, wxrks, Pro — are names.
+5. Product names — Website Word Counter, Site to Markdown, wxrks, Pro — are names.
    Translate around them, not through them, unless local convention says
    otherwise. The glossary and tone per language are in LOCALIZATION.md.
 6. Separators (·, ⟶) are layout, keep them. Arrows that point along the
@@ -81,8 +81,10 @@ Return the same folder structure: <lang>/LC_MESSAGES/messages.po.
 """
 
 # The extraction everyone runs, so translator comments (# Translators: in
-# Python, {# Translators: #} in templates) reach the catalogue as #. lines.
-EXTRACT_ARGS = ["-F", "babel.cfg", "--no-location", "--sort-output", "--add-comments=Translators:"]
+# Python, {# Translators: #} in templates) reach the catalogue as #. lines, and
+# NP_ (module-level text with a context, see app/i18n.py) is picked up.
+EXTRACT_ARGS = ["-F", "babel.cfg", "--no-location", "--sort-output", "--add-comments=Translators:",
+                "--keyword=NP_:1c,2"]
 
 
 def fail(message: str) -> None:

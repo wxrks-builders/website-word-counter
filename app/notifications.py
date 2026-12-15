@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 MAILGUN_API_KEY = os.environ.get("MAILGUN_API_KEY")
 MAILGUN_DOMAIN = os.environ.get("MAILGUN_DOMAIN")
 MAILGUN_FROM = os.environ.get("MAILGUN_FROM") or (
-    f"Word Counter <noreply@{MAILGUN_DOMAIN}>" if MAILGUN_DOMAIN else None
+    f"Website Word Counter <noreply@{MAILGUN_DOMAIN}>" if MAILGUN_DOMAIN else None
 )
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
 
@@ -283,7 +283,7 @@ async def send_crawl_notification(
         pricing_url=_link("/pricing", lang, surface),
         cta_url=_link(f"/crawl/{run_id}", lang, surface),
         cta_label=_("View full report"),
-        # Translators: %(product)s is the product's name, such as "Word Counter".
+        # Translators: %(product)s is the product's name, such as "Website Word Counter".
         footer_note=_("You're getting this because you started this crawl on %(product)s.") % {"product": _(surface.name)},
         surface=surface,
         lang=lang,
@@ -327,7 +327,7 @@ async def send_share_notification(
         pricing_url=_link("/pricing", lang, surface),
         cta_url=share_url,
         cta_label=_("View report"),
-        # Translators: %(product)s is the product's name, such as "Word Counter".
+        # Translators: %(product)s is the product's name, such as "Website Word Counter".
         footer_note=_("You're getting this because someone shared a %(product)s report with you.") % {"product": _(surface.name)},
         surface=surface,
         lang=lang,

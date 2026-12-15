@@ -352,7 +352,7 @@ class TestCataloguesStaySound:
 
         assert translations._pot_is_stale() is False, (
             "run: pybabel extract -F babel.cfg -o locales/messages.pot --no-location --sort-output "
-            "--add-comments=Translators: . && pybabel update -i locales/messages.pot -d locales"
+            "--add-comments=Translators: --keyword=NP_:1c,2 . && pybabel update -i locales/messages.pot -d locales"
         )
 
 
@@ -364,7 +364,7 @@ class TestPseudoSweep:
     ALLOWED = {
         # Named in themselves by design (the language picker), product names,
         # and data the page is about.
-        "wxrks", "Word Counter", "Site to Markdown", "EN", "ZZ", "Pro", "Admin",
+        "wxrks", "Website Word Counter", "Site to Markdown", "EN", "ZZ", "Pro", "Admin",
         "English", "Deutsch", "Español", "Français", "Italiano", "Português",
         "Svenska", "العربية", "日本語", "한국어", "中文", "Example", "R", "Rodrigo",
     }
@@ -409,7 +409,7 @@ class TestPseudoSweep:
             for path in ("/zz/", "/zz/login"):
                 bare = self._bare(client.get(path).text)
                 # The <title> line joins name and tagline outside markers.
-                bare = [b for b in bare if "Word Counter" not in b]
+                bare = [b for b in bare if "Website Word Counter" not in b]
                 assert bare == [], f"{path}: unextracted strings {bare}"
 
 
