@@ -117,9 +117,10 @@ time a term is decided.
 
 | Term | Notes | ar | de | es | fr | it | ja | ko | pt-BR | sv | zh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| crawl (noun) | one run over a site; "Your crawls" | | | | | | | | | | |
-| crawl (verb) | the button that starts one | | | | | | | | | | |
-| word count | the product's number | | | | | | | | | | |
+| crawl (noun) | one run over a site; "Your crawls" | | | | | | | | rastreamento (masculine: "Novo rastreamento", "Todos os seus rastreamentos") | | |
+| crawl (verb) | the button that starts one | | | | | | | | rastrear | | |
+| word count (the number) | the product's number: "the website's word count" | | Wortanzahl | | | | | | | | |
+| word count (the run) | one count of a site, the thing you start, run and share: "a word count for example.com" | | Wortzählung | | | | | | | | |
 | repeated / repetition | sentences seen on another page, as translation-memory tools count them | | | | | | | | | | |
 | near repeat | a sentence almost the same as another | | | | | | | | | | |
 | duplicate page | the same text under another address, counted once | | | | | | | | | | |
@@ -176,3 +177,5 @@ addresses the reader the way wxrks.com does, so the two sites sound alike:
   each language's own search phrase is a separate catalogue entry.
 - 2026-12-15: the Markdown product is named Website to Markdown (it was Site
   to Markdown), for the same reason and with the same two catalogue entries.
+- 2026-12-15: Portuguese says "rastreamento" for a crawl, everywhere (the
+  catalogue had mixed it with "varredura"); the verb is "rastrear".
