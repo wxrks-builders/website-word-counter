@@ -38,6 +38,7 @@
       <div class="header-actions">
         {% if c %}<a class="button secondary" href="/projects/{{ project.id }}/export.csv">{{ _('Export CSV') }}</a>{% endif %}
         <a class="button secondary" href="{{ url('/projects/' ~ project.id ~ '/client') }}">{{ _('Client view') }}</a>
+        {% if c and c.totals.runs_counted %}{% include "quote/_project_action.html" %}{% endif %}
         <button type="button" class="secondary" id="project-share-btn">{{ _('Share') }}</button>
         <a class="button" href="{{ url('/') }}?project={{ project.id }}">{{ icon('plus', 16) }} {{ _('Crawl another site') }}</a>
         <div class="action-menu" data-menu>

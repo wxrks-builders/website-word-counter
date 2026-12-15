@@ -327,6 +327,9 @@
     </div>
 
     <div id="summary" style="display:none;">
+      {# Website Translation Quote (templates/quote/): the owner's next step on
+         a finished count. A guest sees it too and is asked to sign in there. #}
+      {% if mode == "past" and run and run.status == "completed" and (is_owner or guest) %}{% include "quote/_step.html" %}{% endif %}
       {# Finished runs only: the tally settles when the crawl does. Hidden on
          runs from before it existed. #}
       <section class="report-section" id="repetition" hidden>

@@ -1,0 +1,69 @@
+{# The front page of Website Translation Quote, below the form. Every claim
+   is something the count or the quote step does; no price is named anywhere,
+   because the rates are the person's own. English for now (LOCALIZATION.md). #}
+<section class="home-section">
+  <h2 class="home-h2 home-h2-center">{{ _('From a web address to a quote, in three steps') }}</h2>
+  <div class="home-cards">
+    <article class="home-card">
+      <span class="home-icon">{{ icon('globe', 20) }}</span>
+      <h3 class="home-h3">{{ _('1. Count the site') }}</h3>
+      <p>{{ _('Enter the address. Every linked page is opened in a real browser and its words are counted, page by page.') }}</p>
+    </article>
+    <article class="home-card">
+      <span class="home-icon">{{ icon('languages', 20) }}</span>
+      <h3 class="home-h3">{{ _('2. Add your rates') }}</h3>
+      <p>{{ _('Choose the target languages and type your rate per word. Set what repeated words pay, and a minimum fee if you have one.') }}</p>
+    </article>
+    <article class="home-card">
+      <span class="home-icon">{{ icon('share-2', 20) }}</span>
+      <h3 class="home-h3">{{ _('3. Send the quote') }}</h3>
+      <p>{{ _('Share a link or print a PDF. Your client sees each language, the total, and the count behind it.') }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="home-section home-subtle">
+  <div class="home-split">
+    <div class="home-copy">
+      <h2 class="home-h2">{{ _('A quote your client can check') }}</h2>
+      <p>{{ _('The quote shows the words counted, the new words and the repeated words, then one line for each language. It also says what was counted and what was left out, and it links to the full report.') }}</p>
+      <p>{{ _('Each amount is rounded to the smallest unit of the currency, and the total adds the lines, so anyone can add it up.') }}</p>
+    </div>
+    <div class="quote-mock" aria-hidden="true">
+      <span class="section-label">{{ _('Quote · website translation') }}</span>
+      <p class="quote-mock-site" translate="no">example.com</p>
+      <table class="client-table">
+        <tbody>
+          <tr><td>{{ _('New words') }}</td><td class="words-cell">{{ num(18240) }}</td></tr>
+          <tr><td>{{ _('Repeated words') }}</td><td class="words-cell">{{ num(6410) }}</td></tr>
+          <tr class="client-together"><td>{{ _('Words to translate') }}</td><td class="words-cell">{{ num(24650) }}</td></tr>
+        </tbody>
+      </table>
+      <p class="quote-mock-note">{{ _('Your rates and your total go here.') }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2 class="home-h2 home-h2-center">{{ _('Built on a count you can trust') }}</h2>
+  <div class="home-proof">
+    {% for title, body in surface.points %}
+    <div>
+      <span class="home-icon">{{ icon(('layers', 'key-round', 'copy-check', 'pencil')[loop.index0], 20) }}</span>
+      <h3 class="home-h3">{{ _(title) }}</h3>
+      <p>{{ _(body) }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section home-subtle home-limits">
+  <h2 class="home-h2">{{ _('Before you quote') }}</h2>
+  <ul>
+    <li><strong>{{ _('The rates are yours.') }}</strong> {{ _('The form starts empty. Nothing here suggests a price.') }}</li>
+    <li><strong>{{ _('Amounts are before tax.') }}</strong> {{ _('Add tax the way your country asks for it.') }}</li>
+    <li><strong>{{ _('Repetition is an estimate.') }}</strong> {{ _('Sentences are matched exactly across the pages counted. Your own analysis with a translation memory will differ.') }}</li>
+    <li><strong>{{ _('Web pages only.') }}</strong> {{ _('PDFs, Word and Excel files, images and videos aren’t counted.') }}</li>
+    <li><strong>{{ _('One client, several sites.') }}</strong> {{ _('Put the sites in a project and quote the project. Each page and each sentence is counted once across them.') }}</li>
+  </ul>
+</section>

@@ -78,6 +78,21 @@ These stay in English on purpose. The checker skips them.
 - app/static/articles/**/*
 - app/mcp_server.py
 
+Not translated yet, version one of Website Translation Quote:
+
+- app/templates/quote/*.html
+- app/quotes.py (the form's error messages, marked `Q_()`)
+- the quote front door's text in app/surfaces.py (plain strings)
+
+Its text is written the way the rest is (through `_()` and `ngettext()`, numbers
+and money formatted for the reader, dates by Babel), but it is left out of the
+catalogue for now. Adding about a hundred untranslated messages at once would
+take every language under the 90% it needs to stay published (`PUBLISH_AT`).
+To bring it in: add `[jinja2: app/templates/quote/*.html]` to babel.cfg,
+rename `Q_` to `N_` in app/quotes.py, wrap the front door's strings in `N_()`,
+then extract, translate and import as usual. "Website Translation Quote" is a
+name, like the other two.
+
 Also English by decision, inside files that are otherwise translated:
 
 - The admin links in the account menu (marked `lang="en"`) and the admin

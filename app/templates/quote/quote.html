@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{# The quote a client reads, and the same page with its controls for the
+   owner. English in every language for now, like the rest of this folder. #}
+{% set heading = (site(snap.title) if snap.kind == 'run' else snap.title) %}
+{% block title %}{{ _('Quote') }} · {{ heading }}{% if q.agency_name %} — {{ q.agency_name }}{% endif %}{% endblock %}
+{% block og_title %}{{ _('Website translation quote') }}{% endblock %}
+{% block description %}{{ _('A website translation quote, made from a count of every page.') }}{% endblock %}
+{% block og_description %}{{ _('A website translation quote, made from a count of every page.') }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+<div class="quote-page quote-page-{{ mode }}">
+  {% if mode == "owner" %}
+  {% include "_topbar.html" %}
+  {% else %}
+  {# A client's view carries the sender's name, not ours: only the language
+     menu stays from the top bar. #}
+  <header class="quote-bar">{% include "_lang_menu.html" %}</header>
+  {% endif %}
+
+  <main class="client-doc quote-doc">
+    {% if mode == "owner" %}
+    <div class="quote-owner-bar">
+      <a class="quote-back" href="{{ report_url }}">{% if snap.kind == 'project' %}{{ _('← Back to the project') }}{% else %}{{ _('← Back to the report') }}{% endif %}</a>
+      <div class="header-actions">
+        <a class="button secondary" href="{{ url('/quotes/' ~ quote.id ~ '/edit') }}">{{ icon('pencil', 15) }} {{ _('Edit') }}</a>
+        <button type="button" class="secondary" id="quote-print-btn">{{ icon('printer', 15) }} {{ _('Print or save as PDF') }}</button>
+        <button type="button" id="quote-share-btn">{{ icon('share-2', 15) }} {{ _('Share the quote') }}</button>
+        <div class="action-menu" data-menu>
+          <button type="button" class="secondary action-dots" data-menu-button
+                  aria-haspopup="true" aria-expanded="false" title="{{ _('More actions') }}">⋯</button>
+          <div class="action-menu-list" role="menu" data-menu-panel hidden>
+            <button type="button" role="menuitem" id="quote-delete-btn" class="menu-danger"
+                    data-confirm="{{ _('Delete this quote? Its link stops working.') }}">{{ _('Delete the quote') }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <header class="quote-head">
+      <div class="quote-sender">
+        {% if has_logo %}<img class="quote-logo" src="{{ logo_src }}" alt="{{ q.agency_name or _('Logo') }}">{% endif %}
+        {% if q.agency_name %}<span class="quote-sender-name">{{ q.agency_name }}</span>{% endif %}
+      </div>
+      <span class="section-label">{{ _('Quote · website translation') }}</span>
+      <h1><bdi translate="no">{{ heading }}</bdi></h1>
+      {% if snap.kind == 'project' and snap.sites %}
+      <p class="client-sites" translate="no">{{ snap.sites | join(' · ') }}</p>
+      {% endif %}
+      <dl class="quote-facts">
+        {% if q.client_name %}<div><dt>{{ _('Prepared for') }}</dt><dd>{{ q.client_name }}</dd></div>{% endif %}
+        <div><dt>{{ _('Date') }}</dt><dd>{{ long_date(quote.updated_at) }}</dd></div>
+        {% if q.valid_until %}<div><dt>{{ _('Valid until') }}</dt><dd>{{ long_date(q.valid_until) }}</dd></div>{% endif %}
+      </dl>
+    </header>
+
+    <section class="client-total quote-total">
+      <span class="quote-total-label">{{ _('Total') }}</span>
+      <div class="client-number quote-number" translate="no">{{ qmoney(calc.total, calc.currency) }}</div>
+      <p class="client-lead">
+        {{ ngettext('%(n)s word', '%(n)s words', calc.words, n=num(calc.words)) }}
+        · {{ ngettext('%(n)s language', '%(n)s languages', calc.lines | length, n=num(calc.lines | length)) }}
+        · {{ _('before tax') }}
+      </p>
+    </section>
+
+    <section class="client-section">
+      <h2>{{ _('The words') }}</h2>
+      <table class="client-table quote-words">
+        <tbody>
+          <tr><td>{{ _('New words') }}<span class="cell-sub">{{ _('Pay the full rate.') }}</span></td><td class="words-cell">{{ num(calc.new_words) }}</td></tr>
+          <tr><td>{{ _('Repeated words') }}<span class="cell-sub">
+            {%- if calc.discount %}{{ _('Sentences that appear more than once. They pay %(pct)s%% of the rate.', pct=num(calc.pays)) }}
+            {%- else %}{{ _('Sentences that appear more than once. No discount applies.') }}{% endif -%}
+          </span></td><td class="words-cell">{{ num(calc.repeated_words) }}</td></tr>
+          <tr class="client-together"><td>{{ _('Words to translate') }}</td><td class="words-cell">{{ num(calc.words) }}</td></tr>
+        </tbody>
+      </table>
+      {% if snap.near_words %}
+      <p class="client-note">
+        {%- if q.include_near %}{{ ngettext('%(n)s word in text that differs only by numbers counts as repeated.', '%(n)s words in text that differs only by numbers count as repeated.', snap.near_words, n=num(snap.near_words)) }}
+        {%- else %}{{ ngettext('%(n)s word in text that differs only by numbers counts as new.', '%(n)s words in text that differs only by numbers count as new.', snap.near_words, n=num(snap.near_words)) }}{% endif -%}
+      </p>
+      {% endif %}
+      {% if not snap.repetition_checked %}
+      <p class="client-note">{{ _('This count has no repetition estimate, so every word is priced as new.') }}</p>
+      {% elif snap.repetition_partial %}
+      <p class="client-note">{{ _('Part of the repetition is an estimate.') }}</p>
+      {% endif %}
+    </section>
+
+    <section class="client-section">
+      <h2>{{ _('The languages') }}</h2>
+      <div class="table-scroll table-paged">
+        <table class="client-table quote-lines">
+          <thead><tr>
+            <th class="col-left">{{ _('Language') }}</th>
+            <th class="col-num">{{ _('Rate per word') }}</th>
+            <th class="col-num">{{ _('New words') }}</th>
+            <th class="col-num">{{ _('Repeated words') }}</th>
+            <th class="col-num">{{ _('Total') }}</th>
+          </tr></thead>
+          <tbody>
+            {% for line in calc.lines %}
+            <tr>
+              <td><strong>{{ lname(line.code) }}</strong>{% if line.minimum_applied %}<span class="cell-sub">{{ _('The minimum fee applies.') }}</span>{% endif %}</td>
+              <td class="words-cell" translate="no">{{ qrate(line.rate, calc.currency) }}</td>
+              <td class="words-cell" translate="no">{{ qmoney(line.new_amount, calc.currency) }}</td>
+              <td class="words-cell" translate="no">{{ qmoney(line.repeated_amount, calc.currency) }}</td>
+              <td class="words-cell quote-line-total" translate="no">{{ qmoney(line.total, calc.currency) }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="client-together">
+              <td colspan="4">{{ _('Total, before tax') }}</td>
+              <td class="words-cell" translate="no">{{ qmoney(calc.total, calc.currency) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="client-out-list quote-how">
+        <li>{{ _('New words × rate, plus repeated words × the discounted rate.') }}</li>
+        {% if calc.discount %}<li>{{ _('Discount for repeated words: %(pct)s%% of the rate.', pct=num(calc.discount)) }}{% if calc.saved %} {{ _('It takes %(amount)s off this quote.', amount=qmoney(calc.saved, calc.currency)) }}{% endif %}</li>{% endif %}
+        {% if calc.minimum is not none %}<li>{{ _('Minimum fee for each language: %(amount)s.', amount=qmoney(calc.minimum, calc.currency)) }}</li>{% endif %}
+        <li>{{ _('Each amount is rounded to the smallest unit of the currency, and the total adds the rounded amounts.') }}</li>
+        <li>{{ _('Amounts are before tax.') }}</li>
+      </ul>
+    </section>
+
+    {% if q.note %}
+    <section class="client-section">
+      <h2>{{ _('Note') }}</h2>
+      <p class="quote-note" dir="auto">{{ q.note }}</p>
+    </section>
+    {% endif %}
+
+    <section class="client-section client-out">
+      <h2>{{ _('What was counted') }}</h2>
+      <ul class="client-out-list">
+        <li>{{ ngettext('%(n)s page, each counted once.', '%(n)s pages, each counted once.', snap.pages, n=num(snap.pages)) }}</li>
+        <li>{{ _('The text people read on each page, opened in a real browser.') }}</li>
+        {% if snap.signed_in %}<li>{{ _('Pages behind the site’s sign-in, counted while signed in.') }}</li>{% endif %}
+        {% if snap.password_protected %}<li>{{ _('A password-protected site, counted with the password you gave.') }}</li>{% endif %}
+        {% if snap.kind == 'project' %}<li>{{ ngettext('%(n)s site, with each page and each sentence counted once across it.', '%(n)s sites, with each page and each sentence counted once across them.', snap.sites | length, n=num(snap.sites | length)) }}</li>{% endif %}
+      </ul>
+      <h2>{{ _('What was left out') }}</h2>
+      <ul class="client-out-list">
+        <li>{{ _('Menus, footers and forms, which repeat on every page.') }}</li>
+        {% if snap.duplicates %}<li>{{ ngettext('%(n)s duplicate page.', '%(n)s duplicate pages.', snap.duplicates, n=num(snap.duplicates)) }}</li>{% endif %}
+        {% if snap.other_languages %}<li>{{ _('Pages already in another language: %(codes)s.', codes=snap.other_languages | join(pgettext('list separator', ', '))) }}</li>{% endif %}
+        {% if snap.login_blocked %}<li>{{ ngettext('%(n)s page behind a sign-in that could not be opened.', '%(n)s pages behind a sign-in that could not be opened.', snap.login_blocked, n=num(snap.login_blocked)) }}</li>{% endif %}
+        <li>{{ _('Files such as PDFs, and text inside images and videos.') }}</li>
+      </ul>
+      {% if report_url %}
+      <p class="quote-report-link"><a href="{{ report_url }}">{{ _('See the full report, page by page') }} {{ icon('arrow-right', 15) }}</a></p>
+      {% endif %}
+      <p class="client-credit">{{ _('Counted with %(product)s', product='Website Word Counter') }}{% if share_link %} · <span translate="no">{{ share_link }}</span>{% endif %}</p>
+    </section>
+  </main>
+
+  {% if mode == "owner" %}
+  <div class="modal-overlay" id="quote-share-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quote-share-title">
+      <div class="modal-head">
+        <h2 id="quote-share-title">{{ _('Share the quote') }}</h2>
+        <button type="button" class="modal-close" id="quote-share-close" aria-label="{{ _('Close') }}">×</button>
+      </div>
+      <div class="modal-foot">
+        <div class="public-link-row">
+          <span class="icon-circle">{{ icon('link', 19) }}</span>
+          <div class="person-id">
+            <span class="person-name">{{ _('Public link') }}</span>
+            <span class="person-email">{{ _('Anyone with the link can view this quote and the report it was made from.') }}</span>
+          </div>
+          <button type="button" class="switch" id="quote-public-toggle" role="switch"
+                  aria-checked="{{ 'true' if quote.is_public else 'false' }}" aria-label="{{ _('Public link') }}">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <div class="share-link-row" id="quote-link-row"{% if not quote.is_public %} hidden{% endif %}>
+          <input type="text" id="quote-link-input" readonly value="{{ share_link or '' }}" dir="ltr">
+          <button type="button" id="quote-copy-btn" class="secondary" data-copied="{{ _('Copied') }}">{{ _('Copy link') }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<script src="/static/app.js?v={{ asset_v }}"></script>
+<script>
+  initUserMenu();
+  if (typeof initBilling === "function") initBilling();
+  if (typeof initQuotePage === "function") initQuotePage({ quoteId: {{ quote.id | tojson }}, mode: {{ mode | tojson }} });
+</script>
+{% endblock %}

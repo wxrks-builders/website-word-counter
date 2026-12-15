@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Quotes') }} — {{ _(surface.name) }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+  {% include "_topbar.html" %}
+  <main class="page-wrap">
+    <h1 class="quote-h1">{{ _('Quotes') }}</h1>
+    {% if quotes %}
+    <ul class="quote-list">
+      {% for item in quotes %}
+      <li><a href="{{ url('/quotes/' ~ item.id) }}">
+        <span class="quote-list-main"><bdi translate="no">{{ item.title }}</bdi>{% if item.client_name %} · {{ item.client_name }}{% endif %}</span>
+        <span class="quote-list-meta">{{ ngettext('%(n)s language', '%(n)s languages', item.languages, n=num(item.languages)) }} · {{ item.updated }}{% if item.is_public %} · {{ _('Shared') }}{% endif %}</span>
+        <strong class="quote-list-total" translate="no">{{ item.total }}</strong>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">{{ _('No quotes yet. Open a finished count and choose “Turn this count into a quote”.') }}</p>
+    <p><a class="button secondary" href="{{ url('/runs') }}">{{ _('Your runs') }}</a></p>
+    {% endif %}
+  </main>
+  <script src="/static/app.js?v={{ asset_v }}"></script>
+  <script>initUserMenu(); initBilling();</script>
+{% endblock %}

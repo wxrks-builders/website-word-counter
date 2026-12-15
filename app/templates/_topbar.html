@@ -32,6 +32,7 @@
         <a role="menuitem" href="{{ url('/') }}">{{ _('New crawl') }}</a>
         <a role="menuitem" href="{{ url('/runs') }}">{{ _('Your runs') }}</a>
         <a role="menuitem" href="{{ url('/projects') }}">{{ _('Projects') }}</a>
+        {% include "quote/_menu_item.html" %}
         <a role="menuitem" href="{{ url('/mcp/connect') }}">{{ _('Connect Claude or ChatGPT') }}</a>
   
         {% if billing_enabled %}

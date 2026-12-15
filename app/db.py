@@ -248,6 +248,35 @@ async def init_db() -> None:
             created_at TEXT NOT NULL,
             PRIMARY KEY (site_url, locale, text_key)
         );
+
+        -- Quotes (app/quotes.py): a finished count priced by its owner. The id
+        -- is the share link, so it is long and random. input_json is what the
+        -- owner typed; snapshot_json is the count as it stood when the quote
+        -- was last saved, so a quote already sent doesn't move under its reader.
+        CREATE TABLE IF NOT EXISTS quotes (
+            id TEXT PRIMARY KEY,
+            user_id INTEGER NOT NULL,
+            run_id TEXT,
+            project_id TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            is_public INTEGER NOT NULL DEFAULT 0,
+            input_json TEXT NOT NULL,
+            snapshot_json TEXT NOT NULL,
+            logo TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_quotes_user_id ON quotes(user_id);
+        CREATE INDEX IF NOT EXISTS idx_quotes_run_id ON quotes(run_id);
+        CREATE INDEX IF NOT EXISTS idx_quotes_project_id ON quotes(project_id);
+
+        -- What an account's next quote starts from: its last rates, discount,
+        -- minimum, currency, name and logo. One row per account.
+        CREATE TABLE IF NOT EXISTS rate_cards (
+            user_id INTEGER PRIMARY KEY,
+            input_json TEXT NOT NULL,
+            logo TEXT,
+            updated_at TEXT NOT NULL
+        );
         """
     )
     await _connection.commit()
@@ -980,6 +1009,9 @@ async def delete_run(run_id: str) -> None:
     conn = _conn()
     await conn.execute("DELETE FROM run_shares WHERE run_id = ?", (run_id,))
     await conn.execute("DELETE FROM project_runs WHERE run_id = ?", (run_id,))
+    # Its quotes go with it; their logo files are collected at the next start
+    # (quotes.sweep_logos), since a rate card may still use the same file.
+    await conn.execute("DELETE FROM quotes WHERE run_id = ?", (run_id,))
     await conn.execute("DELETE FROM runs WHERE id = ?", (run_id,))
     await conn.commit()
     markdown_store.delete(run_id)
@@ -1815,6 +1847,7 @@ async def delete_project(project_id: str) -> None:
     conn = _conn()
     await conn.execute("DELETE FROM project_runs WHERE project_id = ?", (project_id,))
     await conn.execute("DELETE FROM project_consolidations WHERE project_id = ?", (project_id,))
+    await conn.execute("DELETE FROM quotes WHERE project_id = ?", (project_id,))
     await conn.execute("DELETE FROM projects WHERE id = ?", (project_id,))
     await conn.commit()
 
@@ -2082,3 +2115,105 @@ async def release_consolidation(project_id: str, owner: str) -> None:
         (project_id, owner),
     )
     await conn.commit()
+
+
+# ---------- Quotes (app/quotes.py) ----------
+
+def _row_to_quote(row: aiosqlite.Row) -> dict:
+    return {
+        "id": row["id"], "user_id": row["user_id"], "run_id": row["run_id"], "project_id": row["project_id"],
+        "created_at": row["created_at"], "updated_at": row["updated_at"], "is_public": bool(row["is_public"]),
+        "input": json.loads(row["input_json"]), "snapshot": json.loads(row["snapshot_json"]), "logo": row["logo"],
+    }
+
+
+async def create_quote(quote_id: str, user_id: int, run_id: str | None, project_id: str | None,
+                       data: dict, snapshot: dict, logo: str | None) -> dict:
+    conn = _conn()
+    now = datetime.now(timezone.utc).isoformat()
+    await conn.execute(
+        "INSERT INTO quotes (id, user_id, run_id, project_id, created_at, updated_at, input_json, snapshot_json, logo)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (quote_id, user_id, run_id, project_id, now, now, json.dumps(data), json.dumps(snapshot), logo),
+    )
+    await conn.commit()
+    return await get_quote(quote_id)
+
+
+async def get_quote(quote_id: str) -> dict | None:
+    conn = _conn()
+    async with conn.execute("SELECT * FROM quotes WHERE id = ?", (quote_id,)) as cur:
+        row = await cur.fetchone()
+    return _row_to_quote(row) if row else None
+
+
+async def update_quote(quote_id: str, data: dict, snapshot: dict, logo: str | None) -> None:
+    conn = _conn()
+    await conn.execute(
+        "UPDATE quotes SET input_json = ?, snapshot_json = ?, logo = ?, updated_at = ? WHERE id = ?",
+        (json.dumps(data), json.dumps(snapshot), logo, datetime.now(timezone.utc).isoformat(), quote_id),
+    )
+    await conn.commit()
+
+
+async def set_quote_public(quote_id: str, is_public: bool) -> None:
+    conn = _conn()
+    await conn.execute("UPDATE quotes SET is_public = ? WHERE id = ?", (int(is_public), quote_id))
+    await conn.commit()
+
+
+async def delete_quote(quote_id: str) -> None:
+    conn = _conn()
+    await conn.execute("DELETE FROM quotes WHERE id = ?", (quote_id,))
+    await conn.commit()
+
+
+async def list_quotes(user_id: int, run_id: str | None = None, project_id: str | None = None,
+                      limit: int = 50) -> list[dict]:
+    """An account's quotes, newest change first: all of them, or those made
+    from one count or one project."""
+    conn = _conn()
+    where, args = "user_id = ?", [user_id]
+    if run_id is not None:
+        where, args = where + " AND run_id = ?", args + [run_id]
+    if project_id is not None:
+        where, args = where + " AND project_id = ?", args + [project_id]
+    async with conn.execute(f"SELECT * FROM quotes WHERE {where} ORDER BY updated_at DESC LIMIT ?",
+                            (*args, limit)) as cur:
+        rows = await cur.fetchall()
+    return [_row_to_quote(row) for row in rows]
+
+
+async def count_quotes_changed_since(user_id: int, since_iso: str) -> int:
+    conn = _conn()
+    async with conn.execute("SELECT COUNT(*) FROM quotes WHERE user_id = ? AND updated_at >= ?",
+                            (user_id, since_iso)) as cur:
+        row = await cur.fetchone()
+    return row[0]
+
+
+async def get_rate_card(user_id: int) -> dict | None:
+    conn = _conn()
+    async with conn.execute("SELECT input_json, logo FROM rate_cards WHERE user_id = ?", (user_id,)) as cur:
+        row = await cur.fetchone()
+    return {"input": json.loads(row["input_json"]), "logo": row["logo"]} if row else None
+
+
+async def save_rate_card(user_id: int, data: dict, logo: str | None) -> None:
+    conn = _conn()
+    await conn.execute(
+        "INSERT INTO rate_cards (user_id, input_json, logo, updated_at) VALUES (?, ?, ?, ?)"
+        " ON CONFLICT(user_id) DO UPDATE SET input_json = excluded.input_json, logo = excluded.logo,"
+        " updated_at = excluded.updated_at",
+        (user_id, json.dumps(data), logo, datetime.now(timezone.utc).isoformat()),
+    )
+    await conn.commit()
+
+
+async def quote_logos_in_use() -> set[str]:
+    conn = _conn()
+    names: set[str] = set()
+    for table in ("quotes", "rate_cards"):
+        async with conn.execute(f"SELECT logo FROM {table} WHERE logo IS NOT NULL") as cur:
+            names.update(row["logo"] for row in await cur.fetchall())
+    return names

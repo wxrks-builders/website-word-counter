@@ -45,6 +45,7 @@
   .left-out-card .link-button,
   .show-all-row,
   .modal-overlay,
+  .quote-step,
   .field-error {
     display: none !important;
   }
@@ -114,6 +115,22 @@
   }
   .print-footer p { margin: 0 0 4px; }
   .print-credit { color: var(--text); font-weight: 600; }
+
+  /* A quote prints under its sender's name: the logo and name the owner gave
+     head the page, the app's own top bar and controls stay on the screen, and
+     the only mention of this tool is the credit line at the end. */
+  .quote-page > header.topbar,
+  .quote-bar,
+  .quote-owner-bar { display: none !important; }
+  .quote-doc { gap: 22px; }
+  .quote-head h1 { font-size: 28px; }
+  .quote-logo { max-height: 44px; }
+  .quote-total { padding: 16px 18px; }
+  .quote-number { font-size: 40px; letter-spacing: -1px; }
+  .quote-doc .client-table td { padding-block: 8px; }
+  .quote-report-link { display: none; }
+  .quote-doc .client-credit span { overflow-wrap: anywhere; }
+  .quote-head, .quote-total, .quote-words, .quote-how, .quote-doc .client-out { break-inside: avoid; }
 
   /* A project's client view prints as the document it is. */
   .client-actions { display: none !important; }

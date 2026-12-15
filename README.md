@@ -31,6 +31,10 @@ repository is the code behind it, under the [AGPL-3.0](LICENSE).
   each sentence counted once across them.
 - Sites behind a sign-in: crawl with an email and password, or a pasted
   session.
+- A quote from any finished count or project (Website Translation Quote): your
+  rate per word for each language, a discount for repeated text, a minimum
+  fee, your name and logo. Sent as a link or printed as a PDF. The form starts
+  empty: the rates are yours.
 - An [MCP server](https://modelcontextprotocol.io) at `/mcp`, so Claude,
   ChatGPT, Cursor or VS Code can run counts and read the reports.
 - The interface in eleven languages.
@@ -113,6 +117,7 @@ safe to ship.
 | `app/word_count.py`, `app/repetition.py` | How words and repeated sentences are counted |
 | `app/url_policy.py` | Which links are followed, and which addresses are the same page |
 | `app/projects.py`, `app/consolidation.py` | Counting several crawls together |
+| `app/quotes.py`, `app/quote_routes.py` | A count turned into a priced quote: the arithmetic, the logo, the pages |
 | `app/mcp_server.py` | The tools assistants call |
 | `app/surfaces.py` | The two products (Website Word Counter, Website to Markdown) and their hostnames |
 | `app/templates/`, `app/static/` | Pages, styles and scripts |

@@ -1,0 +1,12 @@
+{# On a finished count, for its owner and for a guest (who is asked to sign in
+   on the next page). Not on a shared report: a quote is the owner's to make. #}
+<aside class="quote-step">
+  <div class="quote-step-copy">
+    <span class="quote-step-icon">{{ icon('file-text', 20) }}</span>
+    <div>
+      <p class="quote-step-title">{{ _('Turn this count into a quote') }}</p>
+      <p class="quote-step-body">{{ _('Add your rate per word and a discount for repeated text. Send the quote as a link or a PDF, with your logo.') }}</p>
+    </div>
+  </div>
+  <a class="button" href="{{ url('/crawl/' ~ run_id ~ '/quote') }}">{{ _('Make a quote') }} {{ icon('arrow-right', 16) }}</a>
+</aside>

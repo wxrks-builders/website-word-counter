@@ -55,6 +55,9 @@ class Surface:
     # The front page's description in search results; empty means the
     # description above.
     search_description: str = ""
+    # The front page's button, where it is not one of the two written into
+    # the template; empty means the template's own.
+    start_label: str = ""
 
     @property
     def origin(self) -> str:
@@ -217,7 +220,67 @@ MARKDOWN = Surface(
 )
 
 
-SURFACES = (COUNTER, MARKDOWN)
+# Website Translation Quote: the same count, with the owner's rates on top
+# (app/quotes.py). A third front door for people who arrive wanting a quote,
+# not a count. It answers only on QUOTE_HOST, which is unset by default: until
+# someone sets it nothing here is reachable by hostname, and the quote step is
+# still on every finished report on the other two.
+#
+# Its text is plain strings, not N_(): version one is in English, and these stay
+# out of the catalogue until they are translated (LOCALIZATION.md). The
+# templates read them through _() like the others, which hands English back.
+QUOTE_HOST = os.environ.get("QUOTE_HOST", "").strip().lower()
+
+QUOTE = Surface(
+    key="quote",
+    host=QUOTE_HOST,
+    name="Website Translation Quote",
+    tagline="Quote a website translation from its word count",
+    headline="Turn a website into a translation quote your client can check.",
+    lede=(
+        "Enter the site’s address. Every page is counted, repeated text is found, and you add "
+        "your rates. You get a quote with your name and logo, to send as a link or a PDF."
+    ),
+    points=[
+        (
+            "The whole site, counted",
+            "Every linked page is opened in a real browser and counted once. Menus, footers and "
+            "duplicate pages stay out of the total.",
+        ),
+        (
+            "Pages behind a sign-in too",
+            "Give the count a sign-in for a member area or a staging site, and those pages are "
+            "counted with the rest.",
+        ),
+        (
+            "Repeated text gets its own rate",
+            "The count finds sentences that appear on more than one page. You set the discount, "
+            "and the quote shows new words and repeated words on separate lines.",
+        ),
+        (
+            "Your name on it",
+            "Add your logo, your rate per word for each language and a minimum fee. Your rates are "
+            "saved for the next quote.",
+        ),
+    ],
+    demo_label="See a real report",
+    description=(
+        "Count every word on a website and turn the count into a translation quote, with your "
+        "rate per word, a discount for repeated text and your logo. Send it as a link or a PDF."
+    ),
+    og_image="/static/brand/og-quote.png?v=1",
+    default_capture_markdown=False,
+    demo_run_id=os.environ.get("QUOTE_DEMO_RUN_ID", ""),
+    search_name="Website translation quote",
+    search_description=(
+        "Free website translation quote tool. Count every word on a site, set your rate per word "
+        "and a discount for repeated text, and send a quote with your logo."
+    ),
+    start_label="Count the site",
+)
+
+
+SURFACES = (COUNTER, MARKDOWN) + ((QUOTE,) if QUOTE_HOST else ())
 DEFAULT = COUNTER
 
 # Old hostnames first, so a surface's current host always wins: while the

@@ -41,3 +41,15 @@ def _consolidation_in_tmp(monkeypatch, tmp_path):
     monkeypatch.setattr(consolidation_job, "INLINE", True)
     monkeypatch.setattr(consolidation_job, "_stopping", False)
     monkeypatch.setattr(consolidation_job, "_tasks", {})
+
+
+@pytest.fixture(autouse=True)
+def _quote_logos_in_tmp(monkeypatch, tmp_path):
+    """Quote logos are files next to the database, swept at every start; in
+    tests that is a temporary folder. The per-account save limit is kept in
+    memory, so it starts empty for each test."""
+    from app import quote_routes, quotes
+
+    monkeypatch.setattr(quotes, "LOGO_DIR", tmp_path / "quote-logos")
+    monkeypatch.setattr(quote_routes, "_saves", {})
+

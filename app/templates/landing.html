@@ -31,17 +31,19 @@
       <div class="home-hero-copy">
         {# The kicker sits inside the heading on purpose: it is what the page
            is, and the line under it is what it's for. #}
-        <h1>{% if search_kicker %}<span class="home-kicker">{{ search_kicker }}</span> {% endif %}{% if surface.key == "markdown" %}{{ _(surface.headline) }}{% else %}{{ _('Know how much content you’re dealing with.') }}{% endif %}</h1>
-        <p class="home-sub">{% if surface.key == "markdown" %}{{ _(surface.lede) }}{% else %}{{ _('Quoting a translation, planning a website rewrite or moving to a new CMS? Get a word count for your site, broken down by page and folder, so you can scope the work before you commit.') }}{% endif %}</p>
+        <h1>{% if search_kicker %}<span class="home-kicker">{{ search_kicker }}</span> {% endif %}{% if surface.key in ("markdown", "quote") %}{{ _(surface.headline) }}{% else %}{{ _('Know how much content you’re dealing with.') }}{% endif %}</h1>
+        <p class="home-sub">{% if surface.key in ("markdown", "quote") %}{{ _(surface.lede) }}{% else %}{{ _('Quoting a translation, planning a website rewrite or moving to a new CMS? Get a word count for your site, broken down by page and folder, so you can scope the work before you commit.') }}{% endif %}</p>
         <form class="home-form" method="post" action="{{ url('/start') }}">
           <div class="home-form-row">
             <input id="site-url" type="text" name="url" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off"
                    required placeholder="{{ _('Enter your website URL') }}" aria-label="{{ _('Enter your website URL') }}" value="{{ prefill_url }}">
-            <button type="submit">{% if surface.key == "markdown" %}{{ _('Get the Markdown') }}{% else %}{{ _('Count my website’s words') }}{% endif %}</button>
+            <button type="submit">{% if surface.start_label %}{{ _(surface.start_label) }}{% elif surface.key == "markdown" %}{{ _('Get the Markdown') }}{% else %}{{ _('Count my website’s words') }}{% endif %}</button>
           </div>
+          {% if surface.key != "quote" %}
           <label class="checkbox-label home-md">
             <input type="checkbox" name="markdown" value="1"{% if surface.default_capture_markdown %} checked{% endif %}> {{ _('Save each page as Markdown') }}
           </label>
+          {% endif %}
         </form>
         {% if start_error %}<p class="field-error">{{ _('Please enter a valid http(s) URL') }}</p>{% endif %}
         {# Translators: %(n)s is a number of words (the size at which a guest crawl pauses). #}
@@ -57,9 +59,9 @@
       <div class="home-webgl" id="home-webgl" aria-hidden="true"></div>
     </section>
 
-    {% include "_intro.html" %}
+    {% if surface.key == "quote" %}{% include "quote/_landing.html" %}{% else %}{% include "_intro.html" %}{% endif %}
 
-    {% if surface.key != "markdown" %}
+    {% if surface.key not in ("markdown", "quote") %}
     {# Website Word Counter against an AI assistant counting on its own: the article's
        experiment on wxrks.com, reduced to two cards and four reasons. Here and
        not in _intro.html: a signed-in first visit doesn't name wxrks.com. #}
@@ -122,8 +124,13 @@
     </section>
 
     <section class="home-final">
+      {% if surface.key == "quote" %}
+      <h2>{{ _(surface.tagline) }}</h2>
+      <a class="button home-final-button" href="#site-url" data-focus-form>{{ _(surface.start_label) }} {{ icon('arrow-right', 17) }}</a>
+      {% else %}
       <h2>{{ _('Find out how much work is on your website.') }}</h2>
       <a class="button home-final-button" href="#site-url" data-focus-form>{{ _('Count my website’s words') }} {{ icon('arrow-right', 17) }}</a>
+      {% endif %}
       {# Translators: %(n)s is a number of words (the size at which a guest crawl pauses). #}
       <p>{{ ngettext('Free. No sign-up for sites under %(n)s word. Sign in with Google to finish larger sites.',
                      'Free. No sign-up for sites under %(n)s words. Sign in with Google to finish larger sites.',

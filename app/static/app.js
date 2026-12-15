@@ -2477,3 +2477,115 @@ function initMcpConnect(opts) {
     document.getElementById("mcp-key-name").value = "";
   });
 }
+
+// ------------------------------------------------------------------ quotes
+// Website Translation Quote (templates/quote/). The form works without any of
+// this: scripts only add rows and hide what the chosen rate mode doesn't use.
+// No text is written from here, so nothing is added to js_strings.py.
+
+function initQuoteForm() {
+  const form = document.getElementById("quote-form");
+  if (!form) return;
+  const list = document.getElementById("quote-langs");
+  const addButton = document.getElementById("quote-add-lang");
+  const sameField = form.querySelector("[data-same-rate]");
+  const rows = () => [...list.querySelectorAll("[data-lang-row]")];
+
+  const applyMode = () => {
+    const same = form.querySelector('input[name="rate_mode"]:checked').value === "same";
+    if (sameField) sameField.hidden = !same;
+    form.querySelectorAll("[data-each-rate]").forEach((el) => { el.hidden = same; });
+  };
+
+  const bindRow = (row) => {
+    const remove = row.querySelector("[data-remove-row]");
+    remove.hidden = false;
+    remove.addEventListener("click", () => {
+      if (rows().length > 1) {
+        row.remove();
+      } else {
+        row.querySelector("select").value = "";
+        row.querySelector("input").value = "";
+      }
+    });
+  };
+
+  // With scripts on, show the rows in use and one empty one; "Add a language"
+  // brings the rest, one at a time.
+  const all = rows();
+  let shown = 0;
+  all.forEach((row) => {
+    bindRow(row);
+    if (row.querySelector("select").value) shown += 1;
+  });
+  all.forEach((row, index) => { if (index > shown) row.remove(); });
+
+  addButton.hidden = false;
+  addButton.addEventListener("click", () => {
+    const template = rows()[0];
+    const row = template.cloneNode(true);
+    row.querySelector("select").value = "";
+    row.querySelector("input").value = "";
+    list.appendChild(row);
+    bindRow(row);
+    applyMode();
+    row.querySelector("select").focus();
+  });
+
+  form.querySelectorAll('input[name="rate_mode"]').forEach((radio) => radio.addEventListener("change", applyMode));
+  applyMode();
+}
+
+function initQuotePage(config) {
+  formatRunDates();
+  const printBtn = document.getElementById("quote-print-btn");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+  if (config.mode !== "owner") return;
+
+  const modal = document.getElementById("quote-share-modal");
+  const toggle = document.getElementById("quote-public-toggle");
+  const linkRow = document.getElementById("quote-link-row");
+  const linkInput = document.getElementById("quote-link-input");
+  const copyBtn = document.getElementById("quote-copy-btn");
+  const shareBtn = document.getElementById("quote-share-btn");
+  const closeBtn = document.getElementById("quote-share-close");
+
+  const close = () => { modal.hidden = true; shareBtn.focus(); };
+  shareBtn.addEventListener("click", () => { modal.hidden = false; toggle.focus(); });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !modal.hidden) close(); });
+
+  toggle.addEventListener("click", async () => {
+    const next = toggle.getAttribute("aria-checked") !== "true";
+    toggle.disabled = true;
+    const { ok, data } = await postJson(`/quotes/${config.quoteId}/share`, { is_public: next });
+    toggle.disabled = false;
+    if (!ok) return;
+    toggle.setAttribute("aria-checked", data.is_public ? "true" : "false");
+    linkRow.hidden = !data.is_public;
+    if (data.is_public && data.share_url) {
+      linkInput.value = data.share_url;
+      linkInput.select();
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const label = copyBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(linkInput.value);
+    } catch (e) {
+      linkInput.select();
+      document.execCommand("copy");
+    }
+    copyBtn.textContent = copyBtn.dataset.copied;
+    setTimeout(() => { copyBtn.textContent = label; }, 1600);
+  });
+
+  const deleteBtn = document.getElementById("quote-delete-btn");
+  deleteBtn.addEventListener("click", async () => {
+    if (!window.confirm(deleteBtn.dataset.confirm)) return;
+    const { ok } = await postJson(`/quotes/${config.quoteId}`, undefined, "DELETE");
+    if (ok) window.location.href = localPath("/quotes");
+  });
+}

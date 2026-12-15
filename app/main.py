@@ -30,8 +30,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import (articles, auth, billing, consolidation_job, db, i18n, markdown_store, mcp_keys, mcp_server, projects, repetition,
-                 report, segment_store, site_auth, site_login, surfaces, translation_check)
+from app import (articles, auth, billing, consolidation_job, db, i18n, markdown_store, mcp_keys, mcp_server, projects,
+                 quote_routes, quotes, repetition, report, segment_store, site_auth, site_login, surfaces,
+                 translation_check)
 from app.auth import (get_current_user, get_guest, get_viewer, guest_for, is_admin, require_admin,
                       require_translation_viewer, require_user, require_user_api)
 from app.crawler import (KNOWN_CMS, MAX_CONCURRENT_CRAWLS, PAUSE_AT_WORDS, backfill_detected_cms,
@@ -205,6 +206,12 @@ async def lifespan(app: FastAPI):
     except Exception:
         logger.exception("Could not resume project consolidations")
 
+    try:
+        # Logos of quotes that went with their crawl or project.
+        quotes.sweep_logos(await db.quote_logos_in_use())
+    except Exception:
+        logger.exception("Quote logo sweep failed")
+
     alert_task = asyncio.create_task(_alert_loop())
 
     yield
@@ -288,6 +295,7 @@ app.mount(
 )
 app.include_router(auth.router)
 app.include_router(billing.router)
+app.include_router(quote_routes.router)
 
 
 @app.middleware("http")

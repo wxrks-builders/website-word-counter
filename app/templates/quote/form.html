@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{# Website Translation Quote, version one. English in every language for now:
+   this folder is left out of the catalogue until its text is translated (see
+   LOCALIZATION.md), so every string is still written through _(). #}
+{% block title %}{{ _('Turn this count into a quote') }} — {{ _(surface.name) }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+  {% include "_topbar.html" %}
+
+  <main class="page-wrap quote-form-wrap">
+    {% if mode in ("guest", "unfinished") %}
+    <a class="quote-back" href="{{ url(back) }}">{{ _('← Back to the report') }}</a>
+    <h1 class="quote-h1">{{ _('Turn this count into a quote') }}</h1>
+    <p class="quote-lede">{{ _('Add your rate per word for each language and a discount for repeated text. You get a quote page with your name and logo, to send as a link or print as a PDF.') }}</p>
+    <ol class="quote-steps">
+      <li><strong>{{ _('The count is done for you.') }}</strong> {{ _('Words, new words and repeated words come from the report.') }}</li>
+      <li><strong>{{ _('You add your prices.') }}</strong> {{ _('A rate per word for each language, what repeated words pay, and a minimum fee if you have one.') }}</li>
+      <li><strong>{{ _('You send the quote.') }}</strong> {{ _('Your client sees each line, the total, and what was counted.') }}</li>
+    </ol>
+    {% if mode == "guest" %}
+    <p class="note">{{ _('A quote is saved to an account, so sign in first. Your count comes with you.') }}</p>
+    <p><a class="button" href="{{ sign_in_url }}">{% include "_google_g.html" %} {{ _('Sign in with Google to make the quote') }}</a></p>
+    {% else %}
+    <p class="note">{{ _('This count has not finished. A quote needs the final numbers, so come back when the count is complete.') }}</p>
+    {% endif %}
+
+    {% else %}
+    {% set e = errors %}
+    <a class="quote-back" href="{{ url(('/quotes/' ~ editing.id) if editing else source.back) }}">{% if editing %}{{ _('← Back to the quote') }}{% elif source.kind == 'project' %}{{ _('← Back to the project') }}{% else %}{{ _('← Back to the report') }}{% endif %}</a>
+    <h1 class="quote-h1">{% if editing %}{{ _('Edit the quote') }}{% else %}{{ _('Turn this count into a quote') }}{% endif %}</h1>
+    <p class="quote-lede"><bdi translate="no">{{ source.title }}</bdi></p>
+
+    <div class="quote-count" role="group" aria-label="{{ _('The count') }}">
+      <div><span class="quote-count-label">{{ _('Words counted') }}</span><strong>{{ num(snap.words) }}</strong></div>
+      <div><span class="quote-count-label">{{ _('New words') }}</span><strong>{{ num(snap.new_words) }}</strong></div>
+      <div><span class="quote-count-label">{{ _('Repeated words') }}</span><strong>{{ num(snap.repeated_words) }}</strong></div>
+      {% if snap.near_words %}
+      <div><span class="quote-count-label">{{ _('Differs only by numbers') }}</span><strong>{{ num(snap.near_words) }}</strong></div>
+      {% endif %}
+    </div>
+    {% if not snap.repetition_checked %}
+    <p class="note">{{ _('This count has no repetition estimate, so every word is priced as new.') }}</p>
+    {% endif %}
+
+    {% if e.form %}<p class="error-box" role="alert">{{ _(e.form) }}</p>{% endif %}
+
+    <form class="quote-form" method="post" action="{{ url(action) }}" enctype="multipart/form-data" id="quote-form" novalidate>
+      <fieldset class="quote-fieldset">
+        <legend>{{ _('Languages and rates') }}</legend>
+
+        <div class="quote-cards" role="radiogroup" aria-label="{{ _('How you set the rate') }}">
+          <label class="quote-card">
+            <input type="radio" name="rate_mode" value="each"{% if not q.same_rate %} checked{% endif %}>
+            <span class="quote-card-title">{{ _('A rate for each language') }}</span>
+            <span class="quote-card-sub">{{ _('Each language has its own rate per word.') }}</span>
+          </label>
+          <label class="quote-card">
+            <input type="radio" name="rate_mode" value="same"{% if q.same_rate %} checked{% endif %}>
+            <span class="quote-card-title">{{ _('One rate for every language') }}</span>
+            <span class="quote-card-sub">{{ _('You type the rate once.') }}</span>
+          </label>
+        </div>
+
+        <div class="quote-row-2">
+          <label class="quote-field">
+            <span>{{ _('Currency') }}</span>
+            <select name="currency">
+              {% for code, name in currency_choices %}
+              <option value="{{ code }}"{% if code == q.currency %} selected{% endif %}>{{ code }} · {{ name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="quote-field" data-same-rate{% if not q.same_rate %} hidden{% endif %}>
+            <span>{{ _('Rate per word, every language') }}</span>
+            <input type="text" name="same_rate" inputmode="decimal" autocomplete="off" dir="ltr"
+                   value="{{ q.languages[0].rate if q.same_rate and q.languages else '' }}">
+          </label>
+        </div>
+        {% if e.currency %}<p class="field-error">{{ _(e.currency) }}</p>{% endif %}
+
+        <div class="quote-langs" id="quote-langs">
+          <div class="quote-lang-head" aria-hidden="true">
+            <span>{{ _('Target language') }}</span>
+            <span data-each-rate{% if q.same_rate %} hidden{% endif %}>{{ _('Rate per word') }}</span>
+            <span></span>
+          </div>
+          {% for row in rows %}
+          <div class="quote-lang-row" data-lang-row>
+            <select name="language" aria-label="{{ _('Target language') }}">
+              <option value="">{{ _('Choose a language') }}</option>
+              {% for code, name in language_choices %}
+              <option value="{{ code }}"{% if code == row.code %} selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+            <input type="text" name="rate" inputmode="decimal" autocomplete="off" dir="ltr" data-each-rate
+                   aria-label="{{ _('Rate per word') }}" value="{{ '' if q.same_rate else row.rate }}"{% if q.same_rate %} hidden{% endif %}>
+            <button type="button" class="icon-button quote-lang-remove" data-remove-row hidden
+                    aria-label="{{ _('Remove this language') }}" title="{{ _('Remove this language') }}">{{ icon('x', 16) }}</button>
+          </div>
+          {% endfor %}
+        </div>
+        <button type="button" class="secondary quote-add" id="quote-add-lang" hidden>{{ icon('plus', 15) }} {{ _('Add a language') }}</button>
+        {% if e.languages %}<p class="field-error">{{ _(e.languages) }}</p>{% endif %}
+        {% if e.rates %}<p class="field-error">{{ _(e.rates) }}</p>{% endif %}
+      </fieldset>
+
+      <fieldset class="quote-fieldset">
+        <legend>{{ _('Repeated text') }}</legend>
+        <div class="quote-row-2">
+          <label class="quote-field">
+            <span>{{ _('Discount for repeated words') }}</span>
+            <span class="quote-suffix"><input type="text" name="discount" inputmode="decimal" autocomplete="off" dir="ltr"
+                   value="{{ q.discount if q.discount != '0' else '' }}" placeholder="0"><span aria-hidden="true">%</span></span>
+          </label>
+          <label class="quote-field">
+            <span>{{ _('Minimum fee for each language, optional') }}</span>
+            <input type="text" name="minimum" inputmode="decimal" autocomplete="off" dir="ltr" value="{{ q.minimum }}">
+          </label>
+        </div>
+        <p class="quote-hint">{{ _('New words pay the full rate. Repeated words pay the rate less this discount. With a discount of 70%%, a repeated word pays 30%% of the rate.') }}</p>
+        {% if e.discount %}<p class="field-error">{{ _(e.discount) }}</p>{% endif %}
+        {% if e.minimum %}<p class="field-error">{{ _(e.minimum) }}</p>{% endif %}
+        {% if snap.near_words %}
+        <label class="checkbox-label quote-check">
+          <input type="checkbox" name="include_near" value="1"{% if q.include_near %} checked{% endif %}>
+          {{ ngettext('Also discount the %(n)s word in text that differs only by numbers', 'Also discount the %(n)s words in text that differs only by numbers', snap.near_words, n=num(snap.near_words)) }}
+        </label>
+        {% endif %}
+      </fieldset>
+
+      <fieldset class="quote-fieldset">
+        <legend>{{ _('On the quote') }}</legend>
+        <div class="quote-row-2">
+          <label class="quote-field">
+            <span>{{ _('Your company name') }}</span>
+            <input type="text" name="agency_name" maxlength="{{ limits.name }}" autocomplete="organization" value="{{ q.agency_name }}">
+          </label>
+          <label class="quote-field">
+            <span>{{ _('Client name, optional') }}</span>
+            <input type="text" name="client_name" maxlength="{{ limits.name }}" autocomplete="off" value="{{ q.client_name }}">
+          </label>
+        </div>
+        <div class="quote-row-2">
+          <div class="quote-field">
+            <label for="quote-logo">{{ _('Your logo, optional') }}</label>
+            {% if has_logo %}
+            <div class="quote-logo-now">
+              <img src="{{ logo_src }}" alt="{{ _('Your logo') }}">
+              <label class="checkbox-label"><input type="checkbox" name="remove_logo" value="1"> {{ _('Remove the logo') }}</label>
+            </div>
+            {% endif %}
+            <input type="file" id="quote-logo" name="logo" accept="image/png,image/jpeg,image/webp">
+            <span class="quote-hint">{{ _('PNG, JPEG or WebP, up to 1 MB.') }}</span>
+            {% if e.logo %}<p class="field-error">{{ _(e.logo) }}</p>{% endif %}
+          </div>
+          <label class="quote-field">
+            <span>{{ _('Valid until, optional') }}</span>
+            <input type="date" name="valid_until" value="{{ q.valid_until }}">
+            {% if e.valid_until %}<span class="field-error">{{ _(e.valid_until) }}</span>{% endif %}
+          </label>
+        </div>
+        <label class="quote-field">
+          <span>{{ _('Note to the client, optional') }}</span>
+          <textarea name="note" rows="3" maxlength="{{ limits.note }}">{{ q.note }}</textarea>
+        </label>
+      </fieldset>
+
+      <div class="quote-submit">
+        <button type="submit">{% if editing %}{{ _('Save the quote') }}{% else %}{{ _('Make the quote') }}{% endif %}</button>
+        <span class="quote-hint">{{ _('Your rates, name and logo are saved for your next quote.') }}</span>
+      </div>
+    </form>
+
+    {% if existing %}
+    <section class="quote-existing">
+      <div class="section-label">{{ _('Quotes made from this count') }}</div>
+      <ul class="quote-list">
+        {% for item in existing %}
+        <li><a href="{{ url('/quotes/' ~ item.id) }}">
+          <span class="quote-list-main">{% if item.client_name %}{{ item.client_name }}{% else %}{{ item.title }}{% endif %}</span>
+          <span class="quote-list-meta">{{ ngettext('%(n)s language', '%(n)s languages', item.languages, n=num(item.languages)) }} · {{ item.updated }}</span>
+          <strong class="quote-list-total" translate="no">{{ item.total }}</strong>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endif %}
+  </main>
+
+  <script src="/static/app.js?v={{ asset_v }}"></script>
+  <script>
+    initUserMenu();
+    initBilling();
+    if (typeof initQuoteForm === "function") initQuoteForm();
+  </script>
+{% endblock %}

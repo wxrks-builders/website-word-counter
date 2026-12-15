@@ -34,8 +34,9 @@ against an internal hostname and sign-in fails.
 `DB_PATH` is a SQLite file, and its parent directory also holds saved Markdown
 (`MARKDOWN_DIR` defaults to `<DB_PATH parent>/markdown`), each crawl's sentence
 fingerprints (`SEGMENT_DIR`, `<DB_PATH parent>/segments`, a few MB per large
-crawl) and projects' consolidated CSVs (`CONSOLIDATION_DIR`). All of it needs to
-survive a restart and a redeploy.
+crawl), projects' consolidated CSVs (`CONSOLIDATION_DIR`) and the logos people
+put on their quotes (`QUOTE_LOGO_DIR`, `<DB_PATH parent>/quote-logos`, at most
+a few hundred KB each). All of it needs to survive a restart and a redeploy.
 
 - **Size**: budget ~10 GB. The database alone is small, but Markdown for one
   very large crawl is 600-700 MB, and `MARKDOWN_MAX_TOTAL_MB` defaults to 6 GB.
