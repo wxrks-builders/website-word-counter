@@ -27,6 +27,7 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import parse_qsl, urlsplit
 
+from app import outbound
 from app.site_auth import SiteAuth
 
 _BROWSER_UA = (
@@ -160,7 +161,9 @@ def browser_hook(session: SiteSession):
 
 async def _launch(playwright):
     try:
-        return await playwright.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        return await playwright.chromium.launch(
+            args=["--no-sandbox", "--disable-dev-shm-usage", *outbound.chromium_args()]
+        )
     except Exception as exc:
         raise SignInError("site_login_unavailable") from exc
 

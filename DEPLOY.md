@@ -152,6 +152,22 @@ installs, two at a time, after the text check; about 0.5 MB each, in
 can open the reports, download the CSVs and mark "Keep as is", but not start
 checks or see the rest of admin, and they get the weekly email.
 
+## What the crawler may reach
+
+The app fetches addresses that visitors type, so it refuses the ones only the
+server can reach (`app/outbound.py`). Every fetch made on a visitor's behalf
+goes through a small proxy the app runs for itself on `127.0.0.1`; it allows
+ports 80 and 443 on public addresses and nothing else. That holds for the
+address on the form, for a redirect, and for anything a page loads.
+
+Nothing to configure on a public deployment. Two settings exist for the other
+cases:
+
+- `OUTBOUND_EXTRA_PORTS=8080,8443` allows more ports.
+- `OUTBOUND_ALLOW_PRIVATE=1` switches the rules off, for development against
+  `localhost` or a copy that only crawls sites on your own network. Never set
+  it on a server that strangers can reach.
+
 ## Health check
 
 `GET /login` — public, cheap, and doesn't touch the database. `GET /` is also

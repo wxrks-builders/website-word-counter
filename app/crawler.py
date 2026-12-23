@@ -32,6 +32,7 @@ from app.notifications import send_crawl_notification
 from app.report import LinkCensus, folder_for_url
 from app.i18n import N_
 from app.plans import CONCURRENCY_FLOOR, active_page_load, resolve_concurrency, speedup_over
+from app import outbound
 from app.url_policy import ExclusionFilter, FrontierDedupeFilter, canonical_key, parse_exclusions
 from app.word_count import clean_markdown_for_counting, count_words
 
@@ -1237,6 +1238,9 @@ async def run_crawl(
         avoid_ads=True,
         memory_saving_mode=True,
         max_pages_before_recycle=500,
+        # Every request this browser makes, a redirect or a script's fetch
+        # included, leaves through the proxy that refuses private addresses.
+        extra_args=outbound.chromium_args(),
     )
 
     try:
@@ -1726,6 +1730,7 @@ async def backfill_detected_cms(limit: int = 200) -> dict:
     detected: dict[str, str] = {}
     unknown = 0
     async with httpx.AsyncClient(
+        proxy=outbound.proxy_url(),
         follow_redirects=True,
         timeout=15.0,
         # The same posture the crawl itself has: every page of a real crawl is

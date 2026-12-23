@@ -12,6 +12,33 @@ for _name, _value in (("SESSION_SECRET", "test-session-secret"),
 
 
 @pytest.fixture(autouse=True)
+def _local_sites_allowed(monkeypatch):
+    """The tests crawl little sites served on 127.0.0.1, which is exactly what
+    app/outbound.py refuses in production. Its rules are switched off here and
+    switched back on by the tests that are about them (tests/test_outbound.py).
+    Names are never looked up, so the suite runs offline, and lookups are
+    remembered for a few seconds, so each test starts with none."""
+    import socket
+
+    from app import outbound
+
+    def offline(host: str, port: int) -> list[str]:
+        # An address written as numbers is itself; any name is a made-up one
+        # (stg.example.com), so it gets a made-up public address and no lookup.
+        if host == "localhost":
+            return ["127.0.0.1"]
+        try:
+            infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM, flags=socket.AI_NUMERICHOST)
+        except OSError:
+            return ["93.184.216.34"]
+        return [info[4][0] for info in infos]
+
+    monkeypatch.setattr(outbound, "ALLOW_PRIVATE", True)
+    monkeypatch.setattr(outbound, "_resolver", offline)
+    monkeypatch.setattr(outbound, "_cache", {})
+
+
+@pytest.fixture(autouse=True)
 def _repetition_tallies_in_tmp(monkeypatch, tmp_path):
     """Crawls save their repetition tally next to the database; in tests that
     is a temporary folder, never the working copy's data/."""

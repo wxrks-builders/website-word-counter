@@ -18,7 +18,7 @@ import re
 import shutil
 from pathlib import Path
 
-from app import db
+from app import db, outbound
 
 logger = logging.getLogger(__name__)
 
@@ -171,7 +171,9 @@ async def capture(check_id: int, jobs: list[dict], save, wait_for_memory) -> Non
 
     async with async_playwright() as playwright:
         try:
-            browser = await playwright.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+            browser = await playwright.chromium.launch(
+                args=["--no-sandbox", "--disable-dev-shm-usage", *outbound.chromium_args()]
+            )
         except Exception as exc:
             raise BrowserUnavailable(str(exc).splitlines()[0][:200]) from exc
 
