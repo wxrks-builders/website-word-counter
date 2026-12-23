@@ -51,7 +51,7 @@ import httpx
 from lxml import etree
 from lxml import html as lxml_html
 
-from app import db
+from app import db, outbound
 from app.language_check import _script, scripts_for
 from app.url_policy import canonical_key
 from app.word_count import count_words
@@ -714,6 +714,7 @@ async def fetch(client: httpx.AsyncClient, url: str) -> Fetched:
 
 def _client() -> httpx.AsyncClient:
     return httpx.AsyncClient(
+        proxy=outbound.proxy_url(),
         follow_redirects=True,
         timeout=FETCH_TIMEOUT,
         headers=_HEADERS,

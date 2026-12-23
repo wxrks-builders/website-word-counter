@@ -24,6 +24,8 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from app import outbound
+
 # Same posture as the crawl itself, which fetches through Chromium.
 _BROWSER_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -99,7 +101,9 @@ async def probe(url: str, auth: SiteAuth | None = None) -> str:
     try:
         # httpx drops Authorization on a redirect to another host, which is the
         # same line applies_to() draws for the browser.
-        async with httpx.AsyncClient(follow_redirects=True, timeout=PROBE_TIMEOUT_SECONDS) as client:
+        async with httpx.AsyncClient(
+            proxy=outbound.proxy_url(), follow_redirects=True, timeout=PROBE_TIMEOUT_SECONDS
+        ) as client:
             async with client.stream("GET", url, headers=headers) as response:
                 challenged = response.status_code == 401 and "basic" in response.headers.get(
                     "www-authenticate", ""

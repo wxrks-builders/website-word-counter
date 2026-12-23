@@ -30,7 +30,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import (articles, auth, billing, consolidation_job, db, i18n, markdown_store, mcp_keys, mcp_server, projects,
+from app import (articles, auth, billing, consolidation_job, db, i18n, markdown_store, mcp_keys, mcp_server, outbound,
+                 projects,
                  quote_routes, quotes, repetition, report, segment_store, site_auth, site_login, surfaces,
                  translation_check)
 from app.auth import (get_current_user, get_guest, get_viewer, guest_for, is_admin, require_admin,
@@ -487,7 +488,7 @@ async def start_from_front_page(
     crawl starts the moment they're back."""
     lang = request.state.lang
     url = _with_scheme(url)
-    if not _valid_url(url):
+    if not _valid_url(url) or not await outbound.url_allowed(url):
         return RedirectResponse(
             i18n.localized_path("/", lang) + "?" + urlencode({"error": "url", "url": url}), status_code=303
         )
@@ -628,7 +629,9 @@ async def _begin_crawl(payload: CrawlRequest, user: User, surface_key: str) -> t
 
 async def _start_or_reuse_crawl(payload: CrawlRequest, user: User, surface_key: str) -> tuple[dict, int]:
     url = payload.url.strip()
-    if not _valid_url(url):
+    # The second half is app/outbound.py: an address on a private network, or
+    # on the server itself, is not a website this app counts.
+    if not _valid_url(url) or not await outbound.url_allowed(url):
         return {"code": "enter_valid_url", "detail": "Please enter a valid http(s) URL"}, 400
 
     max_pages = float("inf")
