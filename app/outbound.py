@@ -57,7 +57,7 @@ def _ports_from_env() -> frozenset[int]:
 ALLOWED_PORTS = _ports_from_env()
 ALLOW_PRIVATE = os.environ.get("OUTBOUND_ALLOW_PRIVATE", "").strip().lower() in ("1", "true", "yes", "on")
 
-CONNECT_TIMEOUT = 15.0
+CONNECT_TIMEOUT = 8.0
 HEAD_TIMEOUT = 15.0
 MAX_HEAD_BYTES = 64 * 1024
 _RESOLVE_TTL = 30.0
@@ -221,7 +221,10 @@ async def _open_checked(host: str, port: int):
     loop = asyncio.get_running_loop()
     addresses = await loop.run_in_executor(None, allowed_addresses, host, port)
     last: Exception | None = None
-    for address in addresses[:4]:
+    # IPv4 first: a browser races the two families and takes whichever answers,
+    # and this doesn't, so a name with a dead IPv6 record must not cost a
+    # timeout on every connection.
+    for address in sorted(addresses, key=lambda a: ":" in a)[:4]:
         try:
             return await asyncio.wait_for(asyncio.open_connection(address, port), CONNECT_TIMEOUT)
         except (OSError, asyncio.TimeoutError) as exc:
